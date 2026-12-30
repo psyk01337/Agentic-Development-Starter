@@ -233,7 +233,7 @@ if scan_setting:
             ("evals table row", "evals", r"\|\s*\*\*Evals\*\*\s*\|\s*(\d+)\s*\|"),
             ("guardrails table row", "checks", r"\|\s*\*\*Guardrails\*\*\s*\|\s*(\d+) checks"),
             ("module count in the manifest paragraph", "modules", r"(\d+) modules across core, optional, and overlay"),
-            ("module count in the directory tree", "modules", r"what ships enabled \((\d+) modules\)"),
+            ("module count in the directory tree", "modules", r"every asset, by module \((\d+) modules\)"),
             ("self-test count in the loop paragraph", "engine", r"state machine with (\d+) self-tests"),
         ]
         for label, key, pattern in claims:

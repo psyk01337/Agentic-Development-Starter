@@ -24,6 +24,17 @@ Use this log for changes to source code, scripts, infrastructure-as-code, build 
 
 ## Entries
 
+### 2026-12-30 - Match the README module count to its corrected wording
+
+- Area: manifest check
+- Change type: test
+- Summary: both versions of `check-starter-manifest` now look for the README directory-tree count as "every asset, by module (N modules)" instead of "what ships enabled (N modules)".
+- Reason: the manifest does not decide what is enabled, so the README wording was wrong and has been corrected. The count is still checked.
+- Affected files: .github/scripts/check-starter-manifest.sh, .github/scripts/check-starter-manifest.ps1
+- Related docs: DOC-CHANGELOG.md entry "2026-12-30 - Correct the setup guides, add a license, and publish the repository analysis"
+- Validation: full PowerShell check, and the Bash manifest, fixture, and Markdown checks
+- Discrepancies or follow-up: None
+
 ### 2026-11-01 - Make a freshly cloned project actually reusable
 
 - Area: quickstart, adoption runbook, initialization prompt

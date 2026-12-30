@@ -213,7 +213,7 @@ if (-not (Test-Path $manifestPath)) {
           @{ Label = "evals table row"; Key = "evals"; Pattern = '\|\s*\*\*Evals\*\*\s*\|\s*(\d+)\s*\|' },
           @{ Label = "guardrails table row"; Key = "checks"; Pattern = '\|\s*\*\*Guardrails\*\*\s*\|\s*(\d+) checks' },
           @{ Label = "module count in the manifest paragraph"; Key = "modules"; Pattern = '(\d+) modules across core, optional, and overlay' },
-          @{ Label = "module count in the directory tree"; Key = "modules"; Pattern = 'what ships enabled \((\d+) modules\)' },
+          @{ Label = "module count in the directory tree"; Key = "modules"; Pattern = 'every asset, by module \((\d+) modules\)' },
           @{ Label = "self-test count in the loop paragraph"; Key = "engine"; Pattern = 'state machine with (\d+) self-tests' }
         )
         foreach ($claim in $claims) {

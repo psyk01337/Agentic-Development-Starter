@@ -8,6 +8,8 @@ checklist.md
 MIGRATION.md
 update-09142026.md
 update-09262026.md
+/aim.md
+/main-goal.md
 
 # Local runtime state and hook audit output
 .github/hooks/logs/

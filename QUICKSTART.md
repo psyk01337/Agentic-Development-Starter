@@ -10,8 +10,8 @@ This starter is a workflow layer, not an application template. Use it one of two
 ## Prerequisites
 
 - Git
-- VS Code with GitHub Copilot agent mode
-- Bash (Linux/macOS/WSL) or PowerShell (Windows)
+- VS Code with GitHub Copilot agent mode, or [OpenCode](#using-opencode)
+- Bash (Linux/macOS/WSL) or PowerShell 7, `pwsh` (Windows)
 - Python 3.9 or newer for the optional agentic engine
 
 ## Path A — New App (Recommended)
@@ -79,8 +79,28 @@ If you want a rollback point, commit the untouched starter before running either
 
 **For a multi-stage project:** use `run-engineering-team.prompt.md`. The supervisor builds a task board and assigns approved discovery, architecture, implementation, review, QA, security, and documentation specialists while keeping one delegation level. This requires the supervisor overlay; if it is disabled, the prompt produces a guided plan instead.
 
-### 4. Create the application directory
+### 4. Remove the stacks you do not use
 
+A fresh clone loads the rules for **every** stack. `defaultEnabled: false` in the manifest does not stop that; only deleting the files does. Until then, each `.sql` file gets both PostgreSQL and MariaDB rules, and game files get both Phaser 3 and Phaser 4 rules.
+
+`initialize-new-project` is asked to do this for you. Check that it did, or ask directly:
+
+```text
+Remove the overlay modules this project does not use. We use <your stack>.
+For each one, delete its files, its skill folders, and its entry in .github/starter-modules.json.
+Set maintainerAssetScan to false, remove dead links from docs/runbooks/INDEX.md, then run the full check.
+```
+
+By hand, for each unused `overlay-*` module in `.github/starter-modules.json`:
+
+1. Delete the files it lists, unless another module you are keeping lists them too. For a skill, delete the whole folder; an empty one fails the skill check.
+2. Delete the module's entry, and set `"maintainerAssetScan": false`.
+3. Remove links to deleted runbooks from `docs/runbooks/INDEX.md`.
+4. Run the full check from step 7.
+
+Keep `overlay-approval-gated-orchestration`, `overlay-supervisor-orchestration`, and `overlay-autonomous-execution`. The full check expects their files.
+
+### 5. Create the application directory
 PowerShell:
 
 ```powershell
@@ -95,7 +115,7 @@ mkdir -p app
 
 Add frontend and backend code under `app/`. The starter does not enforce a specific layout.
 
-### 5. Build the first vertical slice
+### 6. Build the first vertical slice
 
 ```text
 Use build-feature. Build <one small end-to-end feature>.
@@ -107,7 +127,7 @@ The prompt routes the work through plan, implementation, tests, `code-reviewer`,
 
 `build-feature` opens an engine run before it writes code. The run's `--write` set is what the `preToolUse` hook enforces, so a write outside it is refused until you extend it with `allow-write`; the run closes with `archive`, which writes `docs/runs/<slice-id>.md`. Commit that file with the change, or the history disappears when the state is discarded.
 
-### 6. Validate
+### 7. Validate
 
 ```bash
 bash .github/scripts/check-starter-workflow.sh
@@ -121,15 +141,65 @@ Also run the application's own test, lint, and build commands.
 
 The umbrella proves the workflow layer is intact and says nothing about your application; `app/README.md` spells that split out. The application's commands are yours to declare: the first slice that runs a test replaces the placeholder block in `app/README.md` with the command it actually ran. Until that block names a real command there is nothing to execute, so a `verify` stage must record `NOT_VERIFIED` rather than a pass nobody observed.
 
-### 7. Commit
+### 8. Commit
 
 ```bash
 git add -A
 git commit -m "Initialize project from Agentic Development Starter"
 ```
 
-## Path B — Existing App
+## Recommended Web Stack
 
+Use this when you have no reason to pick something else. The starter does not install it. Versions were checked on 2026-12-30; check again before you start, then pin them.
+
+| Part | Choice | Why |
+| --- | --- | --- |
+| Pages | Next.js 16, React 19 | Next.js 16 is a supported LTS line |
+| Language | TypeScript 6.0 | TypeScript 7 is out, but `eslint-config-next` and `typescript-eslint` do not accept it yet |
+| Components | shadcn/ui, Tailwind CSS 4 | You own the component code, so agents can read and edit it |
+| Server data and forms | TanStack Query 5, Zod 4 | Caching, and checking input at the edges |
+| API | FastAPI, Pydantic 2, Python 3.14 | Produces an OpenAPI description of the API |
+| Database access | SQLAlchemy 2.1, Alembic | One codebase can target PostgreSQL or MariaDB |
+| Database | PostgreSQL 18, **or** MariaDB 12.3 LTS | Choose one per project and delete the other's rules |
+| Browser tests | Playwright, `@axe-core/playwright` | Proves the user journey and finds accessibility problems |
+| Unit tests | Vitest 5, pytest 9 | |
+| Tooling | Node.js 24 or 26 LTS, pnpm, uv, Ruff | uv and Ruff replace several older Python tools |
+
+Three rules keep it simple:
+
+- **FastAPI owns the database.** Next.js calls the API and never connects to the database itself.
+- **Generate the TypeScript client** from FastAPI's OpenAPI description, so the two sides cannot drift apart. [FastAPI documents how](https://fastapi.tiangolo.com/advanced/generate-clients/).
+- **Lay it out** as `app/frontend/`, `app/backend/`, and `app/e2e/`.
+
+Example for step 3:
+
+```text
+Use initialize-new-project. My project is <name> — <description>.
+Tech stack: Next.js + TypeScript + shadcn/ui, FastAPI + SQLAlchemy, PostgreSQL, Playwright.
+Goals: <goal 1>, <goal 2>, <goal 3>.
+```
+
+## Using OpenCode
+
+OpenCode reads `AGENTS.md` but does not look in `.github/skills` or `.github/instructions`. Create `opencode.jsonc` in the project root:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": { "paths": [".github/skills"] },
+  "instructions": [
+    ".github/instructions/core.instructions.md",
+    ".github/instructions/security.instructions.md"
+  ]
+}
+```
+
+Run `opencode debug skill` to confirm that the skills are listed. Checked with OpenCode 1.19.3.
+
+- Add the rules for your own stack to `instructions`. OpenCode loads them on every request, not by file type, so keep the list short.
+- This repo's command hooks do not run in OpenCode. Set its own [permissions](https://opencode.ai/docs/permissions/) before letting it run commands.
+
+## Path B — Existing App
 1. Read `docs/runbooks/adopting-existing-github.md`.
 2. Copy the baseline first: `AGENTS.md`, `.github/copilot-instructions.md`, `.github/instructions/core.instructions.md`, `.github/instructions/security.instructions.md`, `.github/instructions/memory.instructions.md`, `.github/starter-modules.json`, `CHANGELOG.md`, `DOC-CHANGELOG.md`, and `docs/inputs.md`. That list is the always-on rule set, not a copyable module: the manifest also requires the validation scripts and role definitions. To get a repo where the checks pass, copy everything the modules in `.github/starter-modules.json` list, or clone this repo and delete what you do not need.
 3. Set `"maintainerAssetScan": false` in your copied `.github/starter-modules.json`. That flag turns off the starter's own asset-registration check, which would otherwise report your existing ADRs, runbooks, agents, and editor settings as unregistered starter files. The flag is required, so leaving it out fails the check with a message naming the expected value.

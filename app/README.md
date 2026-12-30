@@ -69,7 +69,7 @@ That last row is the important one. The starter validates its own workflow asset
 
 ## Path-Keys Instruction Overlays
 
-Several optional overlays activate by path, so where you put a file changes which rules load with it. All of them are disabled by default, so this only matters once you enable one.
+Several optional overlays activate by path, so where you put a file changes which rules load with it. They all load in a fresh clone: `defaultEnabled` in the manifest records intent and does not stop a file from loading. Remove the ones you do not need, following [Remove the stacks you do not use](../QUICKSTART.md#4-remove-the-stacks-you-do-not-use).
 
 | Path | Overlay that keys off it |
 | --- | --- |
@@ -80,10 +80,10 @@ Several optional overlays activate by path, so where you put a file changes whic
 
 Two consequences worth knowing:
 
-- `phaser.instructions.md` and `js.phaser4.instructions.md` share the same glob. Enable exactly one.
-- The Laravel paths are a real collision risk. A non-Laravel project that happens to create `app/Http/` will pull in the Laravel and Inertia overlays if those modules are enabled. Check `.github/starter-modules.json` before adopting a folder name with framework meaning.
+- `phaser.instructions.md` and `js.phaser4.instructions.md` share the same glob. Keep exactly one.
+- The Laravel paths are a real collision risk. A non-Laravel project that happens to create `app/Http/` will pull in the Laravel and Inertia overlays if those files are still present. Check `.github/instructions/` before adopting a folder name with framework meaning.
 
-Enable overlays only for stacks the project actually uses. Each one costs context on every request that matches it.
+Keep overlays only for stacks the project actually uses. Each one costs context on every request that matches it.
 
 ## Conventions Worth Keeping
 
