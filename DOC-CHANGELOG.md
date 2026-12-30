@@ -24,6 +24,17 @@ Use this log for changes to documentation assets such as Markdown, text files, A
 
 ## Entries
 
+### 2026-12-30 - Correct the setup guides, add a license, and publish the repository analysis
+
+- Area: README, quickstart, troubleshooting, app README, license, docs
+- Change type: docs, onboarding, reference
+- Summary: corrects the claim that stack overlays are off until enabled; they load in a fresh clone until deleted. QUICKSTART gains a tested procedure for removing unused stacks, a recommended web stack, and OpenCode setup. TROUBLESHOOTING gains entries for OpenCode, wrong-stack rules, blocked commands, and script policy, and no longer describes the sequential full check as parallel. README gains agent support, license, and roadmap sections, `git init -b main` in its quick start, and a repaired table row. Adds an MIT `LICENSE` and `docs/repo-analysis.md`.
+- Reason: the guides described behaviour the repository does not have, and following them in OpenCode or on a single-stack project gave the wrong result.
+- Affected files: README.md, QUICKSTART.md, TROUBLESHOOTING.md, app/README.md, LICENSE, .gitignore, docs/repo-analysis.md, DOC-CHANGELOG.md
+- Related code: CHANGELOG.md entry "2026-12-30 - Match the README module count to its corrected wording". `.gitignore` also excludes two local planning notes.
+- Review status: pending-review
+- Discrepancies or follow-up: `starter-adoption.md`, `starter-composition.md`, and several overlay runbooks still say overlays are disabled by default. The installer on the roadmap is meant to make that true. The defects listed in the analysis are not fixed here.
+
 ### 2026-11-01 - Record the branch-name requirement
 
 - Area: quickstart, adoption runbook, initialization prompt

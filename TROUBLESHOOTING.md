@@ -54,8 +54,25 @@ git add --renormalize .
 git commit -m "Normalize line endings"
 ```
 
-## Workflow Issues
+### "running scripts is disabled on this system"
 
+**Problem**: A `.ps1` check will not start on Windows
+
+**Cause**: You are probably in Windows PowerShell 5.1 (`powershell`), which has its own script policy.
+
+**Solution**: Install PowerShell 7 and run the check with `pwsh`:
+
+```powershell
+pwsh -NoProfile -File .github/scripts/check-starter-workflow.ps1
+```
+
+### README count or badge errors
+
+**Problem**: The manifest check says a README number does not match the repository
+
+**Solution**: In the starter itself, correct the number. In your own project, replace the README and set `"maintainerAssetScan": false` in `.github/starter-modules.json`.
+
+## Workflow Issues
 ### GitHub Actions not running
 
 **Problem**: Workflows don't trigger on push or pull request
@@ -121,8 +138,55 @@ chmod +x evals/*.sh
 3. File must contain required sections: Context To Inspect First, Deliverables, Safety Boundaries, Expected Output
 4. Run validation: `bash .github/scripts/check-prompt-contracts.sh`
 
+### OpenCode does not find any skills
+
+**Problem**: OpenCode ignores the skills, or `opencode debug skill` lists only its built-in one
+
+**Cause**: OpenCode does not search `.github/skills`.
+
+**Solution**: Add the `opencode.jsonc` file from [QUICKSTART.md](QUICKSTART.md#using-opencode), restart OpenCode, and run `opencode debug skill` again.
+
+### OpenCode works in the wrong folder
+
+**Problem**: A script changes folder and runs `opencode run`, but OpenCode cannot find the files, or applies another folder's permissions
+
+**Cause**: In OpenCode 1.19.3, `opencode run` trusts the `PWD` environment variable over the real working folder. A parent program can leave `PWD` pointing somewhere else.
+
+**Solution**: Always pass the folder, then confirm it from the session record:
+
+```bash
+opencode run --dir /path/to/project "your task"
+opencode export <session-id>
+```
+
+Check `info.directory` in the export. Permissions you checked in one folder do not protect a run that happened in another.
+
+### Rules for the wrong stack are loaded
+
+**Problem**: The agent follows rules for a framework or database this project does not use
+
+**Cause**: Every overlay file loads in a fresh clone. `defaultEnabled: false` does not turn one off.
+
+**Solution**: Follow [Remove the stacks you do not use](QUICKSTART.md#4-remove-the-stacks-you-do-not-use).
+
+### Checks fail after removing a stack
+
+| Message | Fix |
+| --- | --- |
+| `Manifest-listed file does not exist` | Remove that module's entry from `.github/starter-modules.json` |
+| `Missing skill file` | Delete the empty skill folder as well |
+| `Broken local Markdown link in docs/runbooks/INDEX.md` | Remove the link to the deleted runbook |
+| `Asset is not listed in starter-modules.json` | Set `"maintainerAssetScan": false`, or register the file |
+
 ## Hook Policy Issues
 
+### A command is blocked with "Denied by preToolUse hook"
+
+**Problem**: The agent's command is refused
+
+**Cause**: It matched a rule in `.github/hooks/policy-rules.tsv`, such as a forced recursive delete, or it writes outside the active run's allowed files.
+
+**Solution**: Use the safer alternative named in the message, or run the command yourself after reading it. Do not have the agent reword a command to get past the rule. If the rule is wrong, change it in `policy-rules.tsv` and run the hook check.
 ### Hook policy tests fail
 
 **Problem**: Hook policy tests fail with unexpected results
@@ -194,10 +258,11 @@ chmod +x evals/*.sh
 **Problem**: Validation takes too long to complete
 
 **Solution**:
-1. Use parallel validation: `bash .github/scripts/check-starter-workflow.sh` (now includes timing)
-2. Run individual checks instead of full suite
-3. Use VS Code tasks for quick validation
-4. Consider incremental validation for large repositories
+The checks run one after another. The full PowerShell run takes about 95 seconds, and `check-supervisor-orchestration` is more than half of that.
+
+1. While working, run only the check that covers your change, such as `check-markdown-quality` for docs
+2. Run the full check once before you commit
+3. The Bash version prints the time each check took
 
 ### CI workflows are slow
 
@@ -317,6 +382,7 @@ git push origin main
 ```
 
 If GitHub rejects the key, add `$HOME\.ssh\id_ed25519.pub` under GitHub, Settings, SSH and GPG keys. For HTTPS, run `git remote set-url origin https://github.com/<owner>/<repo>.git` and let Git Credential Manager prompt. A non-interactive agent session cannot answer that prompt.
+
 ## Getting Help
 
 If you're still experiencing issues:

@@ -11,6 +11,7 @@
 ![Checks](https://img.shields.io/badge/checks-13%2F13-brightgreen)
 ![Engine tests](https://img.shields.io/badge/engine%20tests-157-brightgreen)
 ![Python](https://img.shields.io/badge/python-3.9%2B-3776AB)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 > The starter is a workflow layer, not an agent runtime. It does not run anything for you — it makes what runs accountable.
 
@@ -39,7 +40,7 @@ This repository is where those things live:
 ```bash
 git clone https://github.com/psyk01337/Agentic-Development-Starter.git my-app
 cd my-app
-rm -rf .git && git init
+rm -rf .git && git init -b main
 ```
 
 Then open it in VS Code and, in agent mode:
@@ -48,7 +49,7 @@ Then open it in VS Code and, in agent mode:
 Use route-project-inputs. I dropped my planning documents in docs/inputs/.
 ```
 
-No documents yet? Run `initialize-new-project` with your stack, or go straight to `build-feature` for the first slice. The full walkthrough is in [QUICKSTART.md](QUICKSTART.md).
+No documents yet? Run `initialize-new-project` with your stack, or go straight to `build-feature` for the first slice. Then [remove the stacks you do not use](QUICKSTART.md#4-remove-the-stacks-you-do-not-use), because every stack loads in a fresh clone. The full walkthrough is in [QUICKSTART.md](QUICKSTART.md).
 
 Validating the governance layer takes one command:
 
@@ -73,7 +74,9 @@ pwsh -NoProfile -File .github/scripts/check-starter-workflow.ps1
 | **Evals** | 13 | Golden tasks with checklists, so "did the agent behave" is gradable rather than felt |
 | **Guardrails** | 13 checks | Manifest, skills, agents, prompts, hooks, MCP posture, markdown, evals, engine, driver — in Bash **and** PowerShell |
 
-Every asset is registered in [`.github/starter-modules.json`](.github/starter-modules.json) — 40 modules across core, optional, and overlay. Nothing ships enabled that you did not choose, and a validator fails if an asset exists without being registered.
+Every asset is registered in [`.github/starter-modules.json`](.github/starter-modules.json) — 40 modules across core, optional, and overlay. A validator fails if an asset exists without being registered.
+
+The manifest marks stack overlays `defaultEnabled: false`, but that only records intent. The files are in folders the harness reads, so **they load until you delete them**. MCP servers are the exception: those really are off.
 
 ---
 
@@ -147,7 +150,8 @@ A guardrail nobody checks is a comment. Thirteen contracts run on push and pull 
 
 | Check | Catches |
 | --- | --- |
-| `check-manifest-fixtures` | The manifest check's own rules, by breaking one per case in a copied tree |`n| `check-starter-manifest` | Unregistered assets, missing files, invalid versions, README counts that disagree with the tree, an `app/` folder holding code behind a placeholder verification command, a PRD that names its source but stays a template, an intake in `docs/inputs/` the index never names, a check script the umbrella never runs or that is empty |
+| `check-manifest-fixtures` | The manifest check's own rules, by breaking one per case in a copied tree |
+| `check-starter-manifest` | Unregistered assets, missing files, invalid versions, README counts that disagree with the tree, an `app/` folder holding code behind a placeholder verification command, a PRD that names its source but stays a template, an intake in `docs/inputs/` the index never names, a check script the umbrella never runs or that is empty |
 | `check-starter-skills` | Malformed skill contracts |
 | `check-agent-contracts` | Missing handoff, escalation, or output sections |
 | `check-prompt-contracts` | Missing safety boundaries or expected output |
@@ -199,7 +203,7 @@ AGENTS.md                  cross-agent entry point
   agents/                  specialist definitions
   hooks/                   command guardrails
   scripts/                 validation, in Bash and PowerShell
-  starter-modules.json     what ships enabled (40 modules)
+  starter-modules.json     every asset, by module (40 modules)
 docs/
   adr/                     durable decisions with tradeoffs
   runbooks/                operational guidance
@@ -208,16 +212,28 @@ evals/                     golden tasks and checklists
 app/                       your application lives here
 CHANGELOG.md               what the code does
 DOC-CHANGELOG.md           what the documentation says
+LICENSE                    MIT
 ```
 
 ---
 
-## What this is not
+## Which agents can use it
 
+| Agent | `AGENTS.md` | Rules in `.github/instructions/` | Skills | This repo's hooks |
+| --- | --- | --- | --- | --- |
+| **GitHub Copilot in VS Code** | Yes | Yes | Yes | Yes |
+| **OpenCode** | Yes | With config, always on rather than by path | With config | No, use its own permissions |
+| **Hermes** | Yes | No | Not checked | No |
+
+OpenCode finds none of the 34 skills until you add a short config file; see [QUICKSTART.md](QUICKSTART.md#using-opencode). Other agents are compared in the [tool surface matrix](docs/runbooks/tool-surface-matrix.md).
+
+---
+
+## What this is not
 Being clear about the edges saves everyone a bad week.
 
 - **Not a runtime.** No scheduler, no tool broker, no autonomous execution platform. Hermes is a stateful runtime and stays an optional overlay, not a dependency.
-- **Not an app template.** No framework opinions about your frontend. It governs *how* code gets built, not what you build.
+- **Not an app template.** It ships no application code. [QUICKSTART.md](QUICKSTART.md#recommended-web-stack) recommends a web stack, but nothing depends on it.
 - **Not enforcement.** Instructions are injected as context; a model can ignore them. Only hooks, validators, and CI actually block anything. Everything else is a contract.
 - **Not autonomous.** It bounds an agent's work and makes it prove it. It does not hand over the decision.
 
@@ -271,7 +287,7 @@ Also include a `## Handoff Memory Contract` section. An agent that skips the all
 ### Mistakes that cost the most
 
 - Copying the starter's example docs into a project instead of pointing at your real source-of-truth docs.
-- Enabling an overlay before the code path exists — game overlays in a repo with no `app/game/`, for example.
+- Keeping every stack overlay. PostgreSQL and MariaDB rules both load for each `.sql` file until you delete one.
 - Letting a prompt quietly become an always-on rule. Durable standards belong in instructions.
 - Editing policy inside a hook script instead of [`.github/hooks/policy-rules.tsv`](.github/hooks/policy-rules.tsv).
 - Trusting chat memory for a decision that belongs in an ADR or runbook.
@@ -291,14 +307,24 @@ Also include a `## Handoff Memory Contract` section. An agent that skips the all
 | [adopting-existing-github.md](docs/runbooks/adopting-existing-github.md) | Merging into an existing repo |
 | [app/README.md](app/README.md) | Where your application goes, and how to verify it |
 | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | When a check or a run is unhappy |
+| [repo-analysis.md](docs/repo-analysis.md) | Known weaknesses, with evidence, and what comes next |
 
 ---
 
 ## Roadmap
 
+In order. The reasons are in [repo-analysis.md](docs/repo-analysis.md).
+
+1. **Every agent sees the kit.** Skills and rules load in OpenCode as well as Copilot.
+2. **Profiles and an installer.** Choose an app type and get only its files. Web applications come first, then Rust.
+3. **One entry point.** A single `start` skill picks the right playbook and says how the result will be proven.
+4. **More app types.** Browser games, mobile, native games, and assembly.
+5. **Measured benefit.** Run the evals with a real model, with the kit and without it.
+
+Also planned:
+
 - Machine-readable eval scoring metadata, so grading is not a manual read.
 - Fixture repositories for controlled golden tasks.
-- Platform adapters beyond VS Code agent mode.
 - Deeper schema validation for prompt and agent metadata.
 - Expand policy fixtures as real false positives and bypasses surface.
 - Autonomous execution stays out of the default path. [ADR 0008](docs/adr/0008-autonomous-execution-via-sdk.md) evaluated it and rejected it; `check-agentic-driver` exists so an executor cannot ship enabled, and a gateway that stops denying fails the build.
@@ -307,6 +333,11 @@ Contributions that come with a failing test and a validator get reviewed first.
 
 ---
 
-## Security defaults
+## License
 
+[MIT](LICENSE). If you build a project from this starter, replace `LICENSE` with your own and keep the MIT notice for the starter files you retain.
+
+---
+
+## Security defaults
 No secrets in repo files, examples, logs, prompts, or memory. No MCP servers, durable memory providers, or dangerous shell automation enabled by default. Hook policy blocks destructive deletion, hard resets, force pushes, remote shell execution, secret-like writes, and plain-HTTP package registries. CI runs the same contracts locally and on every pull request.
