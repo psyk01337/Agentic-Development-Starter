@@ -135,6 +135,29 @@ if [[ -f "${POLICY_SCRIPT}" ]]; then
   expect_blocked "git lfs migrate import"
   expect_blocked "git lfs prune --force"
 
+  # The same commands in the other forms people and agents really type. The text goes into a
+  # JSON string as it is, so quotes, backslashes, and line breaks are written escaped.
+  expect_blocked 'git -C ../repo branch -D feature-x'
+  expect_blocked 'git -C \"../my repo\" reset --hard'
+  expect_blocked 'git -c core.pager=cat push origin main --force'
+  expect_blocked 'git --git-dir=../repo/.git --no-pager clean -fd'
+  expect_blocked '& \"C:\\Program Files\\Git\\cmd\\git.exe\" -C ../repo stash clear'
+  expect_blocked 'git -C ../repo add .env'
+  expect_blocked 'git push --force-with-lease=main origin main'
+  expect_blocked 'git branch --quiet -D feature-x'
+  expect_blocked 'git branch --delete --force feature-x'
+  expect_blocked 'git branch -df feature-x'
+  expect_blocked 'cd build;git reset --hard;ls'
+  expect_blocked 'cd build\nrm -rf output'
+  expect_blocked 'cd build\ngit reset --hard\nls'
+  expect_blocked 'git push origin +main'
+  expect_blocked 'rm -fr output'
+  expect_blocked 'rm -r -f output'
+  expect_blocked 'rm --recursive --force output'
+  expect_blocked 'Remove-Item -Recurse -Force output'
+  expect_blocked 'Remove-Item \"a;b\" -Force -Recurse'
+  expect_blocked 'Get-Item output | ForEach-Object {Remove-Item $_ -r -fo}'
+
   expect_allowed "git status --short"
   expect_allowed "git diff --stat"
   expect_allowed "npm test"
@@ -152,6 +175,17 @@ if [[ -f "${POLICY_SCRIPT}" ]]; then
   expect_allowed "git lfs status"
   expect_allowed "git lfs prune --dry-run"
   expect_allowed "git add docs/assets/hero.png"
+  expect_allowed 'git -C ../repo branch -d feature-x'
+  expect_allowed 'git -C ../repo push origin fix/-force-field'
+  expect_allowed 'git branch feature-D'
+  expect_allowed 'git -C ../repo log --oneline -5; git -C ../repo status'
+  expect_allowed 'git branch -d feature-x; Remove-Item notes.txt -Force'
+  expect_allowed 'Get-Content C:\\new\\readme.md'
+  expect_allowed 'rm -f output/report.txt'
+  expect_allowed 'rm -Force report.txt'
+  expect_allowed 'rm -r output; tail -f app.log'
+  expect_allowed 'Remove-Item output -Recurse'
+  expect_allowed 'Remove-Item notes.txt; gh pr list -R owner/skills-folder -f'
 fi
 
 expect_blocked_argv "rm -rf /"

@@ -24,6 +24,17 @@ Use this log for changes to documentation assets such as Markdown, text files, A
 
 ## Entries
 
+### 2026-12-31 - Describe what the command rules catch and miss
+
+- Area: docs/runbooks/hooks.md
+- Change type: runbook, policy
+- Summary: lists the extra forms that are blocked, says plainly that commands inside quotes, variables, and scripts are not checked, and adds two rules for writing patterns: copy the start of an existing git rule, and keep patterns fast because a hook that times out lets the command through. Corrects the description of how the command text reaches the rules.
+- Reason: the runbook did not say that options before a git subcommand got past the rules.
+- Affected files: docs/runbooks/hooks.md, DOC-CHANGELOG.md
+- Related code: CHANGELOG.md entry "2026-12-31 - Close gaps in the command safety rules"
+- Review status: pending-review
+- Discrepancies or follow-up: None
+
 ### 2026-12-31 - Document the sample web app
 
 - Area: README, quickstart, troubleshooting, sample README

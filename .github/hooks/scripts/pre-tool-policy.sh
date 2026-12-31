@@ -62,6 +62,15 @@ COMMAND_KEY='(command|commandLine|full_command_text|cmd|script)'
 
 if [[ "${RAW_INPUT:0:1}" == "{" ]]; then
   INPUT="$(printf '%s' "${RAW_INPUT}" | grep -oP "\"${COMMAND_KEY}\"\s*:\s*\"\K(?:[^\"\\\\]|\\\\.)*" || true)"
+  # Decode the JSON escapes. Undecoded, a line break is the letters `\n`, so a command on the second
+  # line looks like `\nrm` and no rule that starts at a word boundary can see it.
+  BACKSLASH=$'\x01'
+  INPUT="${INPUT//\\\\/${BACKSLASH}}"
+  INPUT="${INPUT//\\n/$'\n'}"
+  INPUT="${INPUT//\\r/$'\n'}"
+  INPUT="${INPUT//\\t/ }"
+  INPUT="${INPUT//\\\"/\"}"
+  INPUT="${INPUT//${BACKSLASH}/\\}"
 else
   INPUT="${RAW_INPUT}"
 fi

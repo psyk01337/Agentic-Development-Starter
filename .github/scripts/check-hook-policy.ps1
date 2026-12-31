@@ -129,6 +129,28 @@ if (Test-Path $policyScript) {
   Expect-Blocked -Command "git lfs migrate import"
   Expect-Blocked -Command "git lfs prune --force"
 
+  # The same commands in the other forms people and agents really type.
+  Expect-Blocked -Command "git -C ../repo branch -D feature-x"
+  Expect-Blocked -Command 'git -C "../my repo" reset --hard'
+  Expect-Blocked -Command "git -c core.pager=cat push origin main --force"
+  Expect-Blocked -Command "git --git-dir=../repo/.git --no-pager clean -fd"
+  Expect-Blocked -Command '& "C:\Program Files\Git\cmd\git.exe" -C ../repo stash clear'
+  Expect-Blocked -Command "git -C ../repo add .env"
+  Expect-Blocked -Command "git push --force-with-lease=main origin main"
+  Expect-Blocked -Command "git branch --quiet -D feature-x"
+  Expect-Blocked -Command "git branch --delete --force feature-x"
+  Expect-Blocked -Command "git branch -df feature-x"
+  Expect-Blocked -Command "cd build;git reset --hard;ls"
+  Expect-Blocked -Command "cd build`nrm -rf output"
+  Expect-Blocked -Command "cd build`ngit reset --hard`nls"
+  Expect-Blocked -Command "git push origin +main"
+  Expect-Blocked -Command "rm -fr output"
+  Expect-Blocked -Command "rm -r -f output"
+  Expect-Blocked -Command "rm --recursive --force output"
+  Expect-Blocked -Command "Remove-Item -Recurse -Force output"
+  Expect-Blocked -Command 'Remove-Item "a;b" -Force -Recurse'
+  Expect-Blocked -Command 'Get-Item output | ForEach-Object {Remove-Item $_ -r -fo}'
+
   Expect-Allowed -Command "git status --short"
   Expect-Allowed -Command "git diff --stat"
   Expect-Allowed -Command "npm test"
@@ -146,9 +168,30 @@ if (Test-Path $policyScript) {
   Expect-Allowed -Command "git lfs status"
   Expect-Allowed -Command "git lfs prune --dry-run"
   Expect-Allowed -Command "git add docs/assets/hero.png"
+  Expect-Allowed -Command "git -C ../repo branch -d feature-x"
+  Expect-Allowed -Command "git -C ../repo push origin fix/-force-field"
+  Expect-Allowed -Command "git branch feature-D"
+  Expect-Allowed -Command "git -C ../repo log --oneline -5; git -C ../repo status"
+  Expect-Allowed -Command "git branch -d feature-x; Remove-Item notes.txt -Force"
+  Expect-Allowed -Command 'Get-Content C:\new\readme.md'
+  Expect-Allowed -Command "rm -f output/report.txt"
+  Expect-Allowed -Command "rm -Force report.txt"
+  Expect-Allowed -Command "rm -r output; tail -f app.log"
+  Expect-Allowed -Command "Remove-Item output -Recurse"
+  Expect-Allowed -Command "Remove-Item notes.txt; gh pr list -R owner/skills-folder -f"
 
   Expect-BlockedArgv -Command "rm -rf /"
   Expect-AllowedArgv -Command "git status --short"
+
+  # A hook that runs into its 10-second limit lets the command through, so a rule that gets slow on
+  # a long command is a hole. These inputs repeat the start of a rule, which is the slow case.
+  foreach ($repeated in @("rm x ", "Remove-Item x ", "git branch x ", "git push x ", "git -C a ")) {
+    $timer = [Diagnostics.Stopwatch]::StartNew()
+    $null = Test-PolicyCommand -Command ($repeated * 10000)
+    if ($timer.Elapsed.TotalSeconds -gt 5) {
+      Add-CheckError("Policy took $([int]$timer.Elapsed.TotalSeconds)s on a long command made of '$repeated'; the hook limit is 10s")
+    }
+  }
 
   # The hook decides "is a run active?" itself, without asking the engine, so its
   # stage list has to equal the engine's ACTIVE_STAGES. A stage present in one and

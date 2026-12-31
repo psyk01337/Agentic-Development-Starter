@@ -97,12 +97,12 @@ The former `rolePolicyGuidance` and `logging` keys were removed from `agent-poli
 
 ## Blocked Patterns (Examples)
 
-- `rm -rf`
+- `rm -rf`, in any spelling such as `rm -fr` or `rm -r -f`
 - `del /s /q`
-- `Remove-Item -Recurse -Force`
+- `Remove-Item -Recurse -Force`, in any order
 - `git reset --hard`
 - `git checkout -- <path>`
-- `git push --force` or `git push --force-with-lease`
+- `git push --force`, `git push --force-with-lease`, or `git push origin +branch`
 - `curl | bash` (or `curl|sh`/`curl|pwsh`)
 - `wget | sh`
 - Remote content piped to `Invoke-Expression`
@@ -110,7 +110,7 @@ The former `rolePolicyGuidance` and `logging` keys were removed from `agent-poli
 - `git clean -f` (also `-fd`, `-fdx`, or `--force`)
 - `git checkout .` or `git restore .` (discard-all working tree)
 - `git stash drop` or `git stash clear`
-- `git branch -D`
+- `git branch -D`, or `git branch --delete --force`
 - `rmdir /s /q` or `rd /s /q`
 - `docker compose down -v` (teardown with volume deletion)
 - `docker volume prune` or `docker system prune`
@@ -119,6 +119,8 @@ The former `rolePolicyGuidance` and `logging` keys were removed from `agent-poli
 - `pip install --trusted-host` or `pip install --index-url http://` (TLS bypass for package sources)
 - `npm install --registry http://` (plain HTTP npm registry)
 - Unapproved edits to core policy files when the command explicitly says the edit is unapproved
+
+Git rules also match when options come first, as in `git -C folder branch -D name`. All rules check every line of a command, and each command after `;`, `&`, or `|`.
 
 ## What Hooks Can Enforce
 
@@ -132,6 +134,7 @@ The former `rolePolicyGuidance` and `logging` keys were removed from `agent-poli
 ## What Hooks Cannot Enforce
 
 - They cannot understand every intent behind a command.
+- They cannot see through another layer: a command inside quotes (`bash -c '...'`), in a variable, in an alias, or in a script file is not checked.
 - They cannot protect tools or runtimes that do not invoke the hook lifecycle.
 - They cannot block work when they are slow: timeouts fail open.
 - They cannot judge intent. The engine gate below bounds *which files* may change, but a hook never sees a plan or a reason, only calls.
@@ -264,8 +267,10 @@ The design, its risks, and its unverified status are recorded in `docs/adr/0009-
 5. Add a denied fixture and at least one safe allowed fixture to `.github/scripts/check-hook-policy.*`. Fixtures are delivered as stdin JSON because that is how the harness calls the hook.
 6. Run `.github/scripts/check-hook-policy.sh` and `.github/scripts/check-hook-policy.ps1` before merging.
 7. Matching is case-insensitive by default; use a scoped `(?-i:...)` group when a rule must distinguish case (for example, blocking `git branch -D` while allowing `git branch -d`).
+8. For a new git rule, copy the start of an existing one. It skips options such as `-C folder`.
+9. Keep rules fast. A hook that runs into its time limit lets the command through, so avoid a `[^\n\r]*` that is scanned again from every repeated word. `check-hook-policy.ps1` times this.
 
-Rules match against the payload with JSON punctuation flattened to spaces, so an anchor such as `(^|\s)` still matches a command that arrives inside a JSON string. Write patterns against the command text, not against JSON syntax.
+Rules match against the command text, decoded from JSON, so a line break is a real line break. Write patterns against the command, not against JSON syntax.
 
 ## Policy Test Fixtures
 
