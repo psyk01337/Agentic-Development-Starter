@@ -346,10 +346,15 @@ def start_git(target: Path) -> None:
     git = shutil.which("git")
     if git is None:
         return
-    inside = subprocess.run([git, "rev-parse", "--is-inside-work-tree"], cwd=target, capture_output=True)
-    if inside.returncode != 0:
+    found = subprocess.run(
+        [git, "rev-parse", "--show-toplevel"], cwd=target, capture_output=True, text=True, encoding="utf-8"
+    )
+    if found.returncode != 0:
         subprocess.run([git, "init", "--quiet", "-b", "main"], cwd=target, check=True)
         print("Started a Git repository on branch main. Nothing is committed yet.")
+    elif Path(found.stdout.strip()).resolve() != target:
+        print(f"NOTE: this folder is inside another Git repository, {found.stdout.strip()}, so none was started.")
+        print(f'      To give the project its own, run: git init -b main "{target}"')
 
 
 def run_new(plan: dict, into: str, name: str | None) -> None:

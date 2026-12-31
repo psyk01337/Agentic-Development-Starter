@@ -86,6 +86,10 @@ npm blocks install scripts by default, which leaves pnpm half installed. Allow t
 npm install -g --allow-scripts=pnpm pnpm
 ```
 
+### "this folder is inside another Git repository"
+
+A parent folder holds a `.git` folder, often from running `git init` in the wrong place. The project would share that repository. Give it its own with `git init -b main` in the project folder. If the parent repository was a mistake and `git log` there shows no commits, its `.git` folder can be deleted.
+
 ### "is not empty and was not created by this installer"
 
 `install.py new` only writes to an empty folder or one it created. For existing code, follow `docs/runbooks/adopting-existing-github.md`.

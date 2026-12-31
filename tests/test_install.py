@@ -112,6 +112,25 @@ class NewProjectTest(unittest.TestCase):
         self.assertEqual(list(outside.iterdir()), [])
 
 
+class GitTest(unittest.TestCase):
+    def start(self, folder):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            install.start_git(folder)
+        return out.getvalue()
+
+    def test_project_gets_its_own_repository_or_a_warning(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            outer = Path(temporary).resolve()
+            nested = outer / "nested"
+            nested.mkdir()
+            self.assertIn("Started", self.start(outer))
+            self.assertTrue((outer / ".git").is_dir())
+            self.assertEqual(self.start(outer), "")
+            self.assertIn("inside another Git repository", self.start(nested))
+            self.assertFalse((nested / ".git").exists())
+
+
 class DoctorTest(unittest.TestCase):
     def check(self, script, **extra):
         tool = {"name": "probe", "command": [sys.executable, "-c", script], **extra}
