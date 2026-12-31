@@ -24,6 +24,17 @@ Use this log for changes to source code, scripts, infrastructure-as-code, build 
 
 ## Entries
 
+### 2026-12-31 - Close gaps in the command safety rules
+
+- Area: hooks, validators
+- Change type: security, fix, test
+- Summary: the hook now blocks forms of the listed commands that used to pass. Git rules match when options come first (`git -C folder branch -D name`); the delete rules match any spelling and order (`rm -fr`, `Remove-Item -Force -Recurse`); forced pushes with `+branch` and forced branch deletion with `--delete --force` are covered; and a command directly after `;`, `&`, `|`, `(`, or `{` is checked. The Bash hook decodes the JSON it receives, so it checks every line of a command and not only the first. The delete rule no longer matches options that belong to a later command on the same line.
+- Reason: an agent force-deleted a branch with `git -C`, which needs approval here, and nothing stopped it. Checking that gap showed that on Linux and macOS any blocked command passed when it was not on the first line.
+- Affected files: .github/hooks/policy-rules.tsv, .github/hooks/scripts/pre-tool-policy.sh, .github/scripts/check-hook-policy.{sh,ps1}
+- Related docs: DOC-CHANGELOG.md entry "2026-12-31 - Describe what the command rules catch and miss"
+- Validation: 20 new blocked cases and 11 new allowed cases in both checks; the first 13 were seen failing on the old rules. `check-hook-policy.ps1` on Windows, `check-hook-policy.sh` on Linux, and the full starter check on both. Commands of 48 to 65 KB take under 0.6 s; a new check fails if a repetitive command takes over 5 s
+- Discrepancies or follow-up: a command inside quotes, a variable, or a script file is still not checked. Projects created earlier keep their old rules until the four affected files are copied into them, because `install.py new` never overwrites a file.
+
 ### 2026-12-31 - Add a sample web app that proves itself
 
 - Area: installer, samples, CI
