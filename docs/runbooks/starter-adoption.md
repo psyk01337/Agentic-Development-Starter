@@ -119,7 +119,7 @@ Add:
 
 - `.github/agent-catalog.md` — the agent catalog and handoff contract, which is a different file from the root `AGENTS.md` entry point
 - `.github/agents/*.agent.md`
-- `.github/skills/*/SKILL.md`
+- `.agents/skills/*/SKILL.md`
 - `.github/prompts/*.prompt.md`
 - Hook policy templates
 - CI validation workflows

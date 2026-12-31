@@ -25,7 +25,7 @@ if (-not (Test-Path $manifestPath)) {
 
   foreach ($module in $manifest.modules) {
     foreach ($filePath in $module.files) {
-      if ($filePath -like ".github/skills/*/SKILL.md") {
+      if ($filePath -like ".agents/skills/*/SKILL.md") {
         $skillPaths += $filePath
       }
     }
@@ -52,18 +52,18 @@ if (-not (Test-Path $manifestPath)) {
   }
 }
 
-$skillsRoot = Join-Path $RepoRoot ".github/skills"
+$skillsRoot = Join-Path $RepoRoot ".agents/skills"
 if (-not (Test-Path $skillsRoot -PathType Container)) {
-  Add-CheckError("Missing required directory: .github/skills")
+  Add-CheckError("Missing required directory: .agents/skills")
 } else {
   $skillDirectories = Get-ChildItem -Path $skillsRoot -Directory | Sort-Object Name
   foreach ($skillDirectory in $skillDirectories) {
     $skillName = $skillDirectory.Name
-    $relativePath = ".github/skills/$skillName/SKILL.md"
+    $relativePath = ".agents/skills/$skillName/SKILL.md"
     $skillFile = Join-Path $skillDirectory.FullName "SKILL.md"
 
     if ($skillName -notmatch "^[a-z0-9]+(-[a-z0-9]+)*$") {
-      Add-CheckError("Skill directory must be lowercase hyphenated: .github/skills/$skillName")
+      Add-CheckError("Skill directory must be lowercase hyphenated: .agents/skills/$skillName")
     }
 
     if (-not (Test-Path $skillFile)) {

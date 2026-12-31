@@ -6,7 +6,7 @@ Use this prompt to fix a defect with a falsifiable hypothesis, the smallest fix,
 
 - `.github/copilot-instructions.md` and any instruction overlays that match the touched files.
 - The bug report or failing symptom, nearby tests, and recent changelog entries for related behavior.
-- The `bug-triage` skill at `.github/skills/bug-triage/SKILL.md` when symptoms are still ambiguous.
+- The `bug-triage` skill at `.agents/skills/bug-triage/SKILL.md` when symptoms are still ambiguous.
 
 ## Deliverables
 

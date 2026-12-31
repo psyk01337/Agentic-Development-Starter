@@ -7,7 +7,7 @@ Use this prompt to apply McKinsey-style fact-based, hypothesis-driven problem-so
 - `.github/copilot-instructions.md` and matching stack overlays under `.github/instructions/`.
 - The nearest source-of-truth docs for the problem domain, such as architecture docs, ADRs, API contracts, or runbooks.
 - Any existing bug reports, incident postmortems, performance data, or user feedback relevant to the problem.
-- The `problem-structuring` skill at `.github/skills/problem-structuring/SKILL.md` for the full seven-step method with core principles.
+- The `problem-structuring` skill at `.agents/skills/problem-structuring/SKILL.md` for the full seven-step method with core principles.
 
 ## Deliverables
 

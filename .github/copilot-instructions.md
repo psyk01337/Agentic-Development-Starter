@@ -22,4 +22,4 @@ Use `.github/starter-modules.json` for the core versus optional inventory, and `
 - When asked to explain: be direct, brief, and reference concrete files and lines.
 - Call out assumptions quickly when context is missing.
 - Prefer the generic role and workflow assets first; use stack overlays only when they improve accuracy.
-- For complex problems spanning multiple systems or teams with no obvious root cause, invoke the `problem-structuring` skill (`.github/skills/problem-structuring/SKILL.md`) before discovery or implementation.
+- For complex problems spanning multiple systems or teams with no obvious root cause, invoke the `problem-structuring` skill (`.agents/skills/problem-structuring/SKILL.md`) before discovery or implementation.

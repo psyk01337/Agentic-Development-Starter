@@ -172,14 +172,14 @@ function Get-SchemaExampleProblems {
 
 $requiredFiles = @(
   ".github/agents/delegation-supervisor.agent.md",
-  ".github/skills/supervisor-orchestration/SKILL.md",
-  ".github/skills/verification-evidence-loop/SKILL.md",
-  ".github/skills/adversarial-review/SKILL.md",
-  ".github/skills/arena-bakeoff/SKILL.md",
-  ".github/skills/swarm/SKILL.md",
-  ".github/skills/prose-cleanup/SKILL.md",
-  ".github/skills/session-compaction/SKILL.md",
-  ".github/skills/decision-trail/SKILL.md",
+  ".agents/skills/supervisor-orchestration/SKILL.md",
+  ".agents/skills/verification-evidence-loop/SKILL.md",
+  ".agents/skills/adversarial-review/SKILL.md",
+  ".agents/skills/arena-bakeoff/SKILL.md",
+  ".agents/skills/swarm/SKILL.md",
+  ".agents/skills/prose-cleanup/SKILL.md",
+  ".agents/skills/session-compaction/SKILL.md",
+  ".agents/skills/decision-trail/SKILL.md",
   ".github/roles/orchestration-policy.json",
   ".github/schema/delegation-plan.schema.json",
   ".github/examples/supervisor-orchestration/complex-feature-delegation-plan.json",
@@ -192,7 +192,7 @@ $requiredFiles = @(
   "docs/runbooks/supervisor-orchestration.md",
   "docs/runbooks/engineering-team.md",
   "docs/runbooks/agentic-engine.md",
-  ".github/skills/repair-loop/SKILL.md",
+  ".agents/skills/repair-loop/SKILL.md",
   "docs/adr/0003-supervisor-orchestration-overlay.md"
 )
 
@@ -917,27 +917,27 @@ Assert-FileContains -RelativePath "docs/runbooks/supervisor-orchestration.md" -P
 Assert-FileContains -RelativePath "docs/adr/0003-supervisor-orchestration-overlay.md" -Pattern "Amended by ADR 0004" -Description "ADR 0004 amendment pointer in ADR 0003"
 Assert-FileContains -RelativePath "docs/runbooks/supervisor-orchestration.md" -Pattern 'must carry an `agentCapabilityMatrix` entry' -Description "registration rule note in the supervisor runbook"
 Assert-FileContains -RelativePath "docs/adr/0003-supervisor-orchestration-overlay.md" -Pattern "Amended by ADR 0004 Phase 3" -Description "ADR 0004 Phase 3 amendment pointer in ADR 0003"
-Assert-FileContains -RelativePath ".github/skills/verification-evidence-loop/SKILL.md" -Pattern "delegation-result.schema.json" -Description "verification skill result-contract reference"
-Assert-FileContains -RelativePath ".github/skills/verification-evidence-loop/SKILL.md" -Pattern "is never a success" -Description "verification skill inconclusive-never-success rule"
-Assert-FileContains -RelativePath ".github/skills/adversarial-review/SKILL.md" -Pattern "SEVERITY, LOCATION, CLAIM, EVIDENCE, FAILURE_SCENARIO, RECOMMENDED_ACTION" -Description "adversarial-review finding-format line"
-Assert-FileContains -RelativePath ".github/skills/adversarial-review/SKILL.md" -Pattern "must deduplicate findings" -Description "adversarial-review deduplication rule"
-Assert-FileContains -RelativePath ".github/skills/adversarial-review/SKILL.md" -Pattern "Evidence outranks voting" -Description "adversarial-review evidence-outranks-voting rule"
-Assert-FileContains -RelativePath ".github/skills/arena-bakeoff/SKILL.md" -Pattern "must not modify the same working tree" -Description "arena-bakeoff candidate isolation rule"
-Assert-FileContains -RelativePath ".github/skills/arena-bakeoff/SKILL.md" -Pattern "proposal or implementation, assumptions, tradeoffs, rejected alternatives, verification evidence" -Description "arena-bakeoff five-item candidate return"
-Assert-FileContains -RelativePath ".github/skills/arena-bakeoff/SKILL.md" -Pattern "Never average incompatible architectures" -Description "arena-bakeoff never-average rule"
-Assert-FileContains -RelativePath ".github/skills/swarm/SKILL.md" -Pattern "solve DIFFERENT independent slices concurrently" -Description "swarm definition rule"
-Assert-FileContains -RelativePath ".github/skills/swarm/SKILL.md" -Pattern "Detect shared mutable state before parallel execution" -Description "swarm shared-state detection rule"
-Assert-FileContains -RelativePath ".github/skills/swarm/SKILL.md" -Pattern "must not silently overwrite" -Description "swarm no-silent-overwrite rule"
-Assert-FileContains -RelativePath ".github/skills/swarm/SKILL.md" -Pattern "Aggregate results only after all required slices finish" -Description "swarm aggregation rule"
-Assert-FileContains -RelativePath ".github/skills/prose-cleanup/SKILL.md" -Pattern "This skill is NOT responsible for workflow-state storage" -Description "workflow-state boundary"
-Assert-FileContains -RelativePath ".github/skills/prose-cleanup/SKILL.md" -Pattern "Preserve technical detail" -Description "technical-detail preservation"
-Assert-FileContains -RelativePath ".github/skills/prose-cleanup/SKILL.md" -Pattern "writing-quality filter, not a context compressor" -Description "writing-quality vs context-compaction boundary"
-Assert-FileContains -RelativePath ".github/skills/session-compaction/SKILL.md" -Pattern "Never discard unresolved risk or evidence necessary to continue safely" -Description "session-compaction never-discard-risk rule"
-Assert-FileContains -RelativePath ".github/skills/session-compaction/SKILL.md" -Pattern "compact continuation brief" -Description "session-compaction brief phrase"
-Assert-FileContains -RelativePath ".github/skills/session-compaction/SKILL.md" -Pattern "Discard conversational filler" -Description "session-compaction discard-filler rule"
-Assert-FileContains -RelativePath ".github/skills/decision-trail/SKILL.md" -Pattern "Do NOT confuse decision history with workflow state" -Description "decision-trail workflow-state boundary"
-Assert-FileContains -RelativePath ".github/skills/decision-trail/SKILL.md" -Pattern "Prefer pointers over long prose" -Description "decision-trail pointer-over-prose rule"
-Assert-FileContains -RelativePath ".github/skills/decision-trail/SKILL.md" -Pattern "For trivial changes, do not create unnecessary logging artifacts" -Description "decision-trail trivial-changes rule"
+Assert-FileContains -RelativePath ".agents/skills/verification-evidence-loop/SKILL.md" -Pattern "delegation-result.schema.json" -Description "verification skill result-contract reference"
+Assert-FileContains -RelativePath ".agents/skills/verification-evidence-loop/SKILL.md" -Pattern "is never a success" -Description "verification skill inconclusive-never-success rule"
+Assert-FileContains -RelativePath ".agents/skills/adversarial-review/SKILL.md" -Pattern "SEVERITY, LOCATION, CLAIM, EVIDENCE, FAILURE_SCENARIO, RECOMMENDED_ACTION" -Description "adversarial-review finding-format line"
+Assert-FileContains -RelativePath ".agents/skills/adversarial-review/SKILL.md" -Pattern "must deduplicate findings" -Description "adversarial-review deduplication rule"
+Assert-FileContains -RelativePath ".agents/skills/adversarial-review/SKILL.md" -Pattern "Evidence outranks voting" -Description "adversarial-review evidence-outranks-voting rule"
+Assert-FileContains -RelativePath ".agents/skills/arena-bakeoff/SKILL.md" -Pattern "must not modify the same working tree" -Description "arena-bakeoff candidate isolation rule"
+Assert-FileContains -RelativePath ".agents/skills/arena-bakeoff/SKILL.md" -Pattern "proposal or implementation, assumptions, tradeoffs, rejected alternatives, verification evidence" -Description "arena-bakeoff five-item candidate return"
+Assert-FileContains -RelativePath ".agents/skills/arena-bakeoff/SKILL.md" -Pattern "Never average incompatible architectures" -Description "arena-bakeoff never-average rule"
+Assert-FileContains -RelativePath ".agents/skills/swarm/SKILL.md" -Pattern "solve DIFFERENT independent slices concurrently" -Description "swarm definition rule"
+Assert-FileContains -RelativePath ".agents/skills/swarm/SKILL.md" -Pattern "Detect shared mutable state before parallel execution" -Description "swarm shared-state detection rule"
+Assert-FileContains -RelativePath ".agents/skills/swarm/SKILL.md" -Pattern "must not silently overwrite" -Description "swarm no-silent-overwrite rule"
+Assert-FileContains -RelativePath ".agents/skills/swarm/SKILL.md" -Pattern "Aggregate results only after all required slices finish" -Description "swarm aggregation rule"
+Assert-FileContains -RelativePath ".agents/skills/prose-cleanup/SKILL.md" -Pattern "This skill is NOT responsible for workflow-state storage" -Description "workflow-state boundary"
+Assert-FileContains -RelativePath ".agents/skills/prose-cleanup/SKILL.md" -Pattern "Preserve technical detail" -Description "technical-detail preservation"
+Assert-FileContains -RelativePath ".agents/skills/prose-cleanup/SKILL.md" -Pattern "writing-quality filter, not a context compressor" -Description "writing-quality vs context-compaction boundary"
+Assert-FileContains -RelativePath ".agents/skills/session-compaction/SKILL.md" -Pattern "Never discard unresolved risk or evidence necessary to continue safely" -Description "session-compaction never-discard-risk rule"
+Assert-FileContains -RelativePath ".agents/skills/session-compaction/SKILL.md" -Pattern "compact continuation brief" -Description "session-compaction brief phrase"
+Assert-FileContains -RelativePath ".agents/skills/session-compaction/SKILL.md" -Pattern "Discard conversational filler" -Description "session-compaction discard-filler rule"
+Assert-FileContains -RelativePath ".agents/skills/decision-trail/SKILL.md" -Pattern "Do NOT confuse decision history with workflow state" -Description "decision-trail workflow-state boundary"
+Assert-FileContains -RelativePath ".agents/skills/decision-trail/SKILL.md" -Pattern "Prefer pointers over long prose" -Description "decision-trail pointer-over-prose rule"
+Assert-FileContains -RelativePath ".agents/skills/decision-trail/SKILL.md" -Pattern "For trivial changes, do not create unnecessary logging artifacts" -Description "decision-trail trivial-changes rule"
 Assert-FileContains -RelativePath ".github/scripts/check-starter-workflow.sh" -Pattern "check-supervisor-orchestration.sh" -Description "Bash workflow entry point registration"
 Assert-FileContains -RelativePath ".github/scripts/check-starter-workflow.ps1" -Pattern "check-supervisor-orchestration.ps1" -Description "PowerShell workflow entry point registration"
 Assert-FileContains -RelativePath ".github/scripts/check-agent-contracts.sh" -Pattern "delegation-supervisor.agent.md" -Description "Bash agent contract registration"

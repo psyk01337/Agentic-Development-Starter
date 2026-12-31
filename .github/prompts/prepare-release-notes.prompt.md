@@ -7,7 +7,7 @@ Use this prompt to convert completed changes into concise release notes for user
 - `CHANGELOG.md`, `DOC-CHANGELOG.md`, and merged PR or diff summaries.
 - User-facing docs, runbooks, ADRs, and migration notes touched by the release.
 - Known limitations, breaking changes, security notes, and validation evidence.
-- `.github/skills/release-notes/SKILL.md` for formatting guidance.
+- `.agents/skills/release-notes/SKILL.md` for formatting guidance.
 
 ## Deliverables
 

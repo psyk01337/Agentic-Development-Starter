@@ -144,7 +144,7 @@ if (-not (Test-Path $manifestPath)) {
       $assetDirs = @(
         ".github/agents",
         ".github/prompts",
-        ".github/skills",
+        ".agents/skills",
         ".github/instructions",
         ".github/schema",
         ".github/examples",
@@ -186,7 +186,7 @@ if (-not (Test-Path $manifestPath)) {
       if (Test-Path -Path $readmePath -PathType Leaf) {
         $readme = Get-Content -Path $readmePath -Raw
         $instructionDir = Join-Path $RepoRoot ".github/instructions"
-        $skillsDir = Join-Path $RepoRoot ".github/skills"
+        $skillsDir = Join-Path $RepoRoot ".agents/skills"
         $enginePath = Join-Path $RepoRoot ".github/scripts/agentic_engine.py"
         $derived = @{
           instructions = @(Get-ChildItem -Path $instructionDir -Filter "*.md" -File -ErrorAction SilentlyContinue).Count

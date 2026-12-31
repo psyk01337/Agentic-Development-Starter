@@ -28,7 +28,7 @@ graph TB
 
     subgraph "Workflow Assets"
         L[.github/prompts/]
-        M[.github/skills/]
+        M[.agents/skills/]
         N[.github/agents/]
     end
 
@@ -370,6 +370,7 @@ graph LR
 graph TB
     Root[Repository Root]
 
+    Root --> AG[.agents/]
     Root --> GH[.github/]
     Root --> Docs[docs/]
     Root --> Evals[evals/]
@@ -379,7 +380,7 @@ graph TB
     GH --> Instructions[instructions/]
     GH --> Prompts[prompts/]
     GH --> Agents[agents/]
-    GH --> Skills[skills/]
+    AG --> Skills[skills/]
     GH --> Hooks[hooks/]
     GH --> Scripts[scripts/]
     GH --> Workflows[workflows/]

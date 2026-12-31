@@ -40,16 +40,16 @@ The agent will read this prompt file for the full adaptation instructions, then 
 - Set `"maintainerAssetScan": false` in `.github/starter-modules.json`. The flag gates two checks that only make sense in the repository that maintains the starter: the reverse scan that reports every asset missing from the manifest, and the assertion that the README's stated counts match the tree. Your project owns its ADRs, runbooks, and agents, and it replaced the README, so leaving the flag `true` makes your first `docs/adr/` file fail as an unregistered starter asset.
 - Narrow `verificationCommands` in `.github/roles/orchestration-policy.json` to the test and build runners the stated stack actually uses. The shipped list deliberately spans many ecosystems so that no stack is blocked out of the box, but a project should carry only what it runs: every name left there is an executable a `verify` check may launch.
 - Remember the split: `CHANGELOG.md` is only for code changes made in THIS project; `DOC-CHANGELOG.md` is only for this project's documentation changes. Starter history must never remain in either log.
-- Trim stack overlays that do not apply to the stated tech stack. Enable overlays that do apply.
+- Remove stack overlays that do not apply to the stated tech stack, following "Remove the stacks you do not use" in `QUICKSTART.md`. An overlay that stays in the tree keeps loading, whatever `defaultEnabled` says. List what will be deleted and wait for confirmation first.
 - Leave the verification block in `app/README.md` as a placeholder. Nothing has run yet, and this prompt knows the stack but not the test runner the first slice will settle on. The first `build-feature` slice fills that block with the command it actually executed.
-- Keep all workflow assets intact: `.github/instructions/`, `.github/agents/`, `.github/skills/`, `.github/prompts/`, `.github/hooks/`, `.github/scripts/`, `.github/workflows/`, `docs/runbooks/`, `docs/adr/0000-template.md`, `evals/`.
+- Keep all other workflow assets intact: `.github/instructions/`, `.github/agents/`, `.agents/skills/`, `.github/prompts/`, `.github/hooks/`, `.github/scripts/`, `.github/workflows/`, `docs/runbooks/`, `docs/adr/0000-template.md`, `evals/`.
 - Leave `.github/copilot-instructions.md` unchanged — the baseline rules are project-agnostic.
 - Confirm the chosen adoption mode (Minimal is the safe default for new projects).
 - Confirm the default branch is `main`. The shipped workflows trigger on `main` only, so a repository left on `master` never runs its own validation and nothing reports the gap — the workflows simply never fire. If `git init` produced `master`, rename it with `git branch -m main`.
 
 ## Safety Boundaries
 
-- Do not delete or modify `.github/instructions/`, `.github/agents/`, `.github/skills/`, `.github/hooks/`, `.github/scripts/`, or `.github/workflows/` — these are workflow governance assets.
+- Do not delete or modify `.github/instructions/`, `.github/agents/`, `.agents/skills/`, `.github/hooks/`, `.github/scripts/`, or `.github/workflows/` — these are workflow governance assets. The one exception is the files and skill folders of unused stack overlays, after confirmation.
 - Do not enable MCP servers, durable memory providers, or shell automation.
 - Do not change `.github/copilot-instructions.md` baseline rules.
 - Do not remove validation scripts or CI workflows.

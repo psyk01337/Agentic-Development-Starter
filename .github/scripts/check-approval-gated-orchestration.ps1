@@ -36,7 +36,7 @@ function Assert-FileContains([string]$RelativePath, [string]$Pattern, [string]$D
 
 $requiredFiles = @(
   ".github/agents/orchestration-coordinator.agent.md",
-  ".github/skills/approval-gated-handoffs/SKILL.md",
+  ".agents/skills/approval-gated-handoffs/SKILL.md",
   ".github/schema/approval-gated-handoff-envelope.schema.json",
   ".github/examples/approval-gated-handoffs/approved-tech-planner-to-senior-software-engineer.json",
   ".github/examples/approval-gated-handoffs/pending-architecture-reviewer-to-senior-software-engineer.json",

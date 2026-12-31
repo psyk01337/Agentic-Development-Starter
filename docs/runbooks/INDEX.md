@@ -68,4 +68,4 @@ This index organizes all runbooks by use case to help you find the right guidanc
 - [TROUBLESHOOTING](../../TROUBLESHOOTING.md) - Common issues and solutions
 - [Prompts](../../.github/prompts/) - Reusable task prompts
 - [Agents](../../.github/agents/) - Specialist agent definitions
-- [Skills](../../.github/skills/) - Workflow playbooks
+- [Skills](../../.agents/skills/) - Workflow playbooks

@@ -7,7 +7,7 @@ A complex, autonomous change spans several phases and must leave an auditable de
 ## Instructions To Agent
 
 1. Read the repo baseline instructions first.
-2. Read `.github/skills/decision-trail/SKILL.md` and apply it to this task.
+2. Read `.agents/skills/decision-trail/SKILL.md` and apply it to this task.
 3. Identify the complex task's phases and each meaningful decision, including reversals, skipped stages, and deferred work.
 4. Record one entry per meaningful decision using the suggested fields: timestamp, phase, decision, reason, evidence, result. The fields are guidance, not a rigid schema.
 5. Point evidence at the artifact — test output, commit, file and line, screenshot, trace, browser artifact, benchmark, command output — instead of pasting content.

@@ -24,6 +24,17 @@ Use this log for changes to source code, scripts, infrastructure-as-code, build 
 
 ## Entries
 
+### 2026-12-30 - Move skills to the folder AI tools share
+
+- Area: skills, module manifest, validators
+- Change type: migration, feature
+- Summary: manifest 3.0.0 renames `.github/skills/` to `.agents/skills/` for all 34 skills, and adds `.github/scripts/show_visible_skills.py`, which asks the installed Copilot and OpenCode which of them they find. The validators and the supervisor fixtures use the new path.
+- Reason: OpenCode found none of the skills in `.github/skills`. Copilot and OpenCode both read `.agents/skills` without configuration, and Hermes and Codex document it.
+- Affected files: .agents/skills/**, .github/starter-modules.json, .github/scripts/**, and every file that named the old path
+- Related docs: DOC-CHANGELOG.md entry "2026-12-30 - Document the shared skills folder and make AGENTS.md stand alone"
+- Validation: `show_visible_skills.py` reports 34 of 34 for Copilot CLI 1.0.105 and OpenCode 1.19.3; full PowerShell check
+- Discrepancies or follow-up: breaking for projects that name the old path; TROUBLESHOOTING.md has the steps. Hermes was not tested. The new script is not part of the full check, because CI has none of these tools installed. `check-hook-policy.sh` still fails in Git Bash on Windows, as it did before this change.
+
 ### 2026-12-30 - Match the README module count to its corrected wording
 
 - Area: manifest check

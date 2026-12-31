@@ -7,7 +7,7 @@ A complex, ambiguous technical problem has been raised. The problem spans multip
 ## Instructions To Agent
 
 1. Read the repo baseline instructions first.
-2. Read the `problem-structuring` skill at `.github/skills/problem-structuring/SKILL.md`.
+2. Read the `problem-structuring` skill at `.agents/skills/problem-structuring/SKILL.md`.
 3. Frame the problem as a single "How to…" statement with scope boundaries, business need, and an initial hypothesis (the one-day answer).
 4. Build a MECE issue tree that tests the initial hypothesis. Identify likely key drivers.
 5. Prioritize issues using an impact × feasibility matrix. Highlight key drivers. Call out deferred issues and why.

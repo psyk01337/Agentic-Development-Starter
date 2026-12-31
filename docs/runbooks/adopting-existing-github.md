@@ -45,7 +45,7 @@ Use this table during discovery so you can map by purpose even when target file 
 | Domain overlays | Optional | `.github/instructions/embedded.instructions.md`, `.github/instructions/reverse-engineering.instructions.md`, `.github/instructions/networking.instructions.md`, plus the matching domain skills | Firmware bring-up, authorized binary analysis, and network troubleshooting guidance | Add only when the repo has matching code, hardware, or analysis work |
 | CI workflow overlay | Optional | `.github/instructions/ci.instructions.md` | Supply-chain, permission, and secret hygiene for GitHub Actions workflows | Add when the repo edits CI workflows |
 | Specialist agents | Optional | `.github/agents/*.agent.md` | Role-specific workflows beyond baseline implementation | Add in follow-up PRs only when active team usage is expected |
-| Skills catalog | Optional | `.github/skills/*/SKILL.md` | Reusable playbooks for repeated workflows | Add incrementally based on repeated needs |
+| Skills catalog | Optional | `.agents/skills/*/SKILL.md` | Reusable playbooks for repeated workflows | Add incrementally based on repeated needs |
 | Hook policy and scripts | Optional | `.github/hooks/*` | Command guardrails and audit hooks | Defer until policy owners review impact |
 | Sample project docs | Sample-only | `.github/<project-docs>/*` | Example source-of-truth artifacts used to demonstrate mapping | Never require exact names; map to equivalent docs by purpose |
 

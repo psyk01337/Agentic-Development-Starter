@@ -17,7 +17,7 @@ declare -A manifest_skill_paths=()
 if [[ ! -f "${MANIFEST_PATH}" ]]; then
   report_error "Missing required file: .github/starter-modules.json"
 else
-  mapfile -t skill_paths < <(grep -oE '"\.github/skills/[^[:space:]"]+/SKILL\.md"' "${MANIFEST_PATH}" | sed 's/^"//; s/"$//' | sort -u)
+  mapfile -t skill_paths < <(grep -oE '"\.agents/skills/[^[:space:]"]+/SKILL\.md"' "${MANIFEST_PATH}" | sed 's/^"//; s/"$//' | sort -u)
 
   for relative_path in "${skill_paths[@]}"; do
     manifest_skill_paths["${relative_path}"]=1
@@ -38,17 +38,17 @@ else
   done
 fi
 
-SKILLS_ROOT="${REPO_ROOT}/.github/skills"
+SKILLS_ROOT="${REPO_ROOT}/.agents/skills"
 if [[ ! -d "${SKILLS_ROOT}" ]]; then
-  report_error "Missing required directory: .github/skills"
+  report_error "Missing required directory: .agents/skills"
 else
   while IFS= read -r -d '' skill_dir; do
     skill_name="$(basename "${skill_dir}")"
-    relative_path=".github/skills/${skill_name}/SKILL.md"
+    relative_path=".agents/skills/${skill_name}/SKILL.md"
     skill_file="${skill_dir}/SKILL.md"
 
     if [[ ! "${skill_name}" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
-      report_error "Skill directory must be lowercase hyphenated: .github/skills/${skill_name}"
+      report_error "Skill directory must be lowercase hyphenated: .agents/skills/${skill_name}"
     fi
 
     if [[ ! -f "${skill_file}" ]]; then

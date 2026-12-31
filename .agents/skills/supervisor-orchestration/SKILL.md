@@ -20,7 +20,7 @@ Do not use it for human-guided transitions between agents; that is the `approval
 - `.github/agent-catalog.md` for the guided handoff contract and ownership map.
 - `docs/runbooks/supervisor-orchestration.md` for the operating model and fallback behavior.
 - `docs/runbooks/engineering-team.md` for the team topology, task board, task assignment contract, and SDLC ceremonies.
-- `.github/skills/repair-loop/SKILL.md` and `docs/runbooks/agentic-engine.md` for the deterministic implement-verify-repair loop.
+- `.agents/skills/repair-loop/SKILL.md` and `docs/runbooks/agentic-engine.md` for the deterministic implement-verify-repair loop.
 
 ## Checklist
 - Confirm the repo has enabled the supervisor orchestration overlay.

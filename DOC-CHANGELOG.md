@@ -24,6 +24,17 @@ Use this log for changes to documentation assets such as Markdown, text files, A
 
 ## Entries
 
+### 2026-12-30 - Document the shared skills folder and make AGENTS.md stand alone
+
+- Area: AGENTS.md, README, quickstart, troubleshooting, initialization prompt, runbooks
+- Change type: docs, onboarding, reference
+- Summary: `AGENTS.md` now tells tools that do not load `.github/instructions/` to read the rules themselves, and carries the essential rules and working order. The guides describe `.agents/skills`, drop the OpenCode skills setting, and add Hermes setup and upgrade steps. `initialize-new-project` may now delete unused stack overlays after confirmation.
+- Reason: `AGENTS.md` is the only rule file OpenCode and Hermes load by themselves. The initialization prompt was told to trim overlays but forbidden to delete them, so QUICKSTART promised something it could not do.
+- Affected files: AGENTS.md, README.md, QUICKSTART.md, TROUBLESHOOTING.md, docs/ARCHITECTURE.md, docs/repo-analysis.md, docs/runbooks/**, .github/prompts/initialize-new-project.prompt.md, and files that named the old path
+- Related code: CHANGELOG.md entry "2026-12-30 - Move skills to the folder AI tools share"
+- Review status: pending-review
+- Discrepancies or follow-up: older changelog entries and `docs/runs/` keep the old path, because they record what was true then.
+
 ### 2026-12-30 - Correct the setup guides, add a license, and publish the repository analysis
 
 - Area: README, quickstart, troubleshooting, app README, license, docs

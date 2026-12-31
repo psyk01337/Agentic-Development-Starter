@@ -61,4 +61,4 @@ Operational impacts
 ## Follow-up
 
 - Revisit if real deployments show the required-field set too heavy for read-only investigations.
-- Phase 5 landed on 2026-09-26: `.github/skills/verification-evidence-loop/SKILL.md` emits this contract's `verificationPerformed` entries directly, and both validator twins pin the skill's reference to this schema.
+- Phase 5 landed on 2026-09-26: `.agents/skills/verification-evidence-loop/SKILL.md` emits this contract's `verificationPerformed` entries directly, and both validator twins pin the skill's reference to this schema.
