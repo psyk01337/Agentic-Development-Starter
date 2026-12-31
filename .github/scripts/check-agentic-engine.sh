@@ -134,7 +134,7 @@ source = pathlib.Path(sys.argv[1]).resolve()
 target = pathlib.Path(sys.argv[2])
 shutil.copytree(
     source, target, symlinks=True,
-    ignore=shutil.ignore_patterns(".git", ".forlocal", ".agentic", "__pycache__"),
+    ignore=shutil.ignore_patterns(".git", ".forlocal", ".agentic", "__pycache__", "samples"),
 )
 
 policy_path = target / ".github/roles/orchestration-policy.json"

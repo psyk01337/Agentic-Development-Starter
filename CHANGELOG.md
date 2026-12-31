@@ -24,6 +24,17 @@ Use this log for changes to source code, scripts, infrastructure-as-code, build 
 
 ## Entries
 
+### 2026-12-31 - Add a sample web app that proves itself
+
+- Area: installer, samples, CI
+- Change type: feature, test
+- Summary: manifest 3.2.0 adds `install.py new --sample`, which copies `samples/web/app` into the new project: a Next.js page, a FastAPI service, a SQLite database with a migration, and `app/check.py`, one command that runs every check, including Playwright on desktop and phone sizes. CI creates a project with the sample on Linux and Windows and runs that command. The Markdown check now ignores Playwright's reports, which made it fail after a failed browser test, and the engine check no longer copies `samples/`.
+- Reason: a new project had rules but nothing to run, so its first task had no example of a proven feature to follow.
+- Affected files: install.py, profiles/web.json, samples/web/app/**, tests/test_install.py, .github/workflows/installer.yml, .github/starter-modules.json, .github/scripts/check-{markdown-quality,agentic-engine}.{sh,ps1}, .gitignore
+- Related docs: DOC-CHANGELOG.md entry "2026-12-31 - Document the sample web app"
+- Validation: `python -m unittest tests.test_install`; the full starter check; `app/check.py` and the full workflow check in a generated project on Windows and on Linux. The browser tests failed as they should when saving did not store the note, when the field lost its label, and when the form lost what was typed
+- Discrepancies or follow-up: the sample has no accounts, so nothing tests that one user cannot read another's data. It is tested on SQLite only.
+
 ### 2026-12-31 - Add a project installer and make the checks work in real projects
 
 - Area: installer, validators, CI

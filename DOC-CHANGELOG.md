@@ -24,6 +24,17 @@ Use this log for changes to documentation assets such as Markdown, text files, A
 
 ## Entries
 
+### 2026-12-31 - Document the sample web app
+
+- Area: README, quickstart, troubleshooting, sample README
+- Change type: docs, onboarding
+- Summary: explains `--sample`, how to run and check the sample app, and what it leaves out. The recommended layout now keeps browser tests in `app/frontend/e2e/`, where the sample has them.
+- Reason: the guides said the installer generates no application code.
+- Affected files: README.md, QUICKSTART.md, TROUBLESHOOTING.md, samples/web/app/README.md, DOC-CHANGELOG.md
+- Related code: CHANGELOG.md entry "2026-12-31 - Add a sample web app that proves itself"
+- Review status: pending-review
+- Discrepancies or follow-up: None
+
 ### 2026-12-31 - Document the installer
 
 - Area: README, quickstart, troubleshooting

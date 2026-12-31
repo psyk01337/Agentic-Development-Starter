@@ -36,6 +36,8 @@ This starter is a workflow layer, not an application template. Use it one of thr
    python install.py new --profile web --database sqlite --into ../my-app
    ```
 
+   Add `--sample` to start with a small notes app that already works. It uses SQLite. Test it from inside the project with `python app/check.py`.
+
 4. Open `my-app` in your editor and follow its `README.md`. Its first feature starts at [step 6 below](#6-build-the-first-vertical-slice).
 
 What to expect:
@@ -43,7 +45,8 @@ What to expect:
 - The project gets rules for its own stack only, so you can skip steps 1 to 5 of Path A.
 - Nothing is ever overwritten. Running `new` again adds missing files and keeps your edits.
 - It refuses a folder that already holds other work. Use [Path B](#path-b--existing-app) for that.
-- It sets up rules, skills, and checks. It does not generate application code yet.
+- Without `--sample`, it sets up rules, skills, and checks, and leaves `app/` for your code.
+- The sample can only be added when the project is created.
 
 `python install.py list` shows the app types available. Each one is a small file in `profiles/`.
 
@@ -202,9 +205,9 @@ Three rules keep it simple:
 
 - **FastAPI owns the database.** Next.js calls the API and never connects to the database itself.
 - **Generate the TypeScript client** from FastAPI's OpenAPI description, so the two sides cannot drift apart. [FastAPI documents how](https://fastapi.tiangolo.com/advanced/generate-clients/).
-- **Lay it out** as `app/frontend/`, `app/backend/`, and `app/e2e/`.
+- **Lay it out** as `app/frontend/`, with its browser tests in `app/frontend/e2e/`, and `app/backend/`.
 
-The installer's `web` profile sets up the rules for this stack.
+The installer's `web` profile sets up the rules for this stack, and `--sample` adds a working example of it. The example leaves out TanStack Query and Vitest because it is too small to need them.
 
 ## Using OpenCode
 
