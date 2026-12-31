@@ -47,6 +47,7 @@ What to expect:
 - It refuses a folder that already holds other work. Use [Path B](#path-b--existing-app) for that.
 - Without `--sample`, it sets up rules, skills, and checks, and leaves `app/` for your code.
 - The sample can only be added when the project is created.
+- A project does not update itself. To take over later fixes, see [Update a project](TROUBLESHOOTING.md#a-project-has-older-rules-than-the-starter).
 
 `python install.py list` shows the app types available. Each one is a small file in `profiles/`.
 
@@ -186,7 +187,7 @@ git commit -m "Initialize project from Agentic Development Starter"
 
 ## Recommended Web Stack
 
-Use this when you have no reason to pick something else. The starter does not install it. Versions were checked on 2026-12-30; check again before you start, then pin them.
+Use this when you have no reason to pick something else. The starter does not install these tools; `install.py doctor` shows which ones you have. Versions were checked on 2026-12-30; check again before you start, then pin them.
 
 | Part | Choice | Why |
 | --- | --- | --- |

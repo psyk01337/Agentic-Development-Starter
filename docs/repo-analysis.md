@@ -2,6 +2,7 @@
 
 - Date: 2026-12-30
 - Baseline: GitHub `main` at `29daf10` (manifest 2.21.4)
+- Status notes in bold were added on 2026-12-31 (manifest 3.2.0). The findings themselves are unchanged.
 
 Each finding is marked **Measured** (I ran it), **Read** (seen in a file or official docs), or **Inferred**.
 
@@ -29,6 +30,8 @@ Adding more skills now would make that worse. Fix how assets are selected and de
 
 ### 2. "Disabled by default" does nothing
 
+**Fixed for new web projects in manifest 3.1.0:** `install.py` copies only the rules a project needs. A plain clone still loads everything.
+
 **Measured.** 31 overlays are marked `defaultEnabled: false`. The only scripts that read the flag are validators, and they check its value; nothing uses it to include or exclude a file. The files sit in folders the harness loads, so they are active in every clone. The Copilot session that produced this report was offered all 33 instruction files, all 34 skills, and all 12 agents, including the "disabled" ones.
 
 What that costs per matching file, on top of 12 KB that is always loaded:
@@ -42,6 +45,8 @@ What that costs per matching file, on top of 12 KB that is always loaded:
 The docs say to enable exactly one Phaser overlay, but a clone has both. This matters most for a small local model with limited context.
 
 ### 3. It does not cover "all types of applications"
+
+**Partly fixed in manifest 3.2.0:** the `web` profile has a sample app with one command that proves it works. Every other type is still open.
 
 **Measured.** There is nothing for Rust, assembly, C/C++, mobile (Swift, Kotlin, Flutter, React Native), .NET, Java, Unity, Unreal, or Godot. Unity, Unreal, and Godot appear only in example ignore files. Coverage is web, PHP/Laravel, Python, SQL, Phaser and Go games, plus embedded, networking, and reverse engineering.
 
@@ -67,7 +72,7 @@ Writing one instruction file per technology will not scale. What differs between
 ### 7. Smaller defects
 
 - **Read.** CI uses `actions/checkout@v3` and `@v4`. The kit's own CI rule requires a full commit SHA.
-- **Read.** CI runs only on Ubuntu, although the kit also targets Windows.
+- **Read.** CI runs only on Ubuntu, although the kit also targets Windows. **Partly fixed:** the installer and the sample app are now tested on both.
 - **Measured.** Every audit log entry from this session has `"result": "unknown"`, so the log cannot tell success from failure.
 - **Fixed 2026-12-30.** The starter had no `LICENSE`. It is now MIT.
 
@@ -88,7 +93,7 @@ All six are MIT licensed. Prefer rewriting an idea in our own words; if text is 
 
 Three changes solve problems 1, 2, 3, and 5 together.
 
-**1. Source and output are separate.** Assets live in one source folder that no harness reads. A small Python installer copies only what a project needs to where its harness looks. "Disabled" then means "not there". pstack and gstack both generate their harness files too.
+**1. Source and output are separate.** **Built differently:** the installer copies chosen files from this repository, so no separate source folder was needed. The original idea: assets live in one source folder that no harness reads. A small Python installer copies only what a project needs to where its harness looks. "Disabled" then means "not there". pstack and gstack both generate their harness files too.
 
 **2. Profiles instead of loose overlays.** A profile is one small file per type of app:
 
