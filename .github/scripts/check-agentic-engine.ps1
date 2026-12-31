@@ -99,7 +99,7 @@ if ($starterMode -and $env:AGENTIC_ENGINE_FIXTURE -ne "1") {
   New-Item -ItemType Directory -Path $fixtureRoot -Force | Out-Null
 
   try {
-    $excluded = @(".git", ".forlocal", ".agentic", "__pycache__")
+    $excluded = @(".git", ".forlocal", ".agentic", "__pycache__", "samples")
     New-Item -ItemType Directory -Path $fixtureTree -Force | Out-Null
     Get-ChildItem -Path $RepoRoot -Force |
       Where-Object { $excluded -notcontains $_.Name } |

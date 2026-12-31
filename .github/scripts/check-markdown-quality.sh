@@ -37,7 +37,7 @@ while IFS= read -r -d '' markdown_file; do
       report_error "Broken local Markdown link in ${relative_file}: ${target}"
     fi
   done < <(grep -oE '\]\(([^)]+)\)' "${markdown_file}" | sed -E 's/^\]\(([^)]+)\)$/\1/')
-done < <(find "${REPO_ROOT}" \( -path "${REPO_ROOT}/.git" -o -path "${REPO_ROOT}/.forlocal" -o -name node_modules -o -name .venv -o -name .next \) -prune -o -name '*.md' -type f -print0)
+done < <(find "${REPO_ROOT}" \( -path "${REPO_ROOT}/.git" -o -path "${REPO_ROOT}/.forlocal" -o -name node_modules -o -name .venv -o -name .next -o -name test-results -o -name playwright-report \) -prune -o -name '*.md' -type f -print0)
 
 # docs/runbooks/INDEX.md is the only way to discover a runbook, and nothing compared it with
 # the directory: module-manifest-versioning.md shipped unlisted, so a reader browsing the index

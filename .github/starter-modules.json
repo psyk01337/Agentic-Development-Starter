@@ -1,5 +1,5 @@
 {
-  "version": "3.1.0",
+  "version": "3.2.0",
   "maintainerAssetScan": true,
   "description": "Composable module manifest for this agentic development starter.",
   "modules": [
@@ -180,6 +180,8 @@
         "install.py",
         "profiles/base.json",
         "profiles/web.json",
+        "samples/web/app/README.md",
+        "samples/web/app/check.py",
         "tests/test_install.py",
         ".github/workflows/installer.yml"
       ]

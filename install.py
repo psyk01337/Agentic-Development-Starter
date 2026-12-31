@@ -4,15 +4,18 @@
     python install.py list
     python install.py doctor --profile web
     python install.py new --profile web --database sqlite --into ../my-app
+    python install.py new --profile web --into ../my-app --sample
 
 `doctor` reports which tools are ready; it never installs anything.
 `new` never overwrites a file, so running it again only adds what is missing.
+`--sample` adds a small working app, so there is something to run on the first day.
 """
 
 from __future__ import annotations
 
 import argparse
 import datetime
+import fnmatch
 import json
 import os
 import posixpath
@@ -52,7 +55,7 @@ def profile_names() -> list[str]:
     return sorted(path.stem for path in PROFILES.glob("*.json") if path.stem != "base")
 
 
-def load_plan(name: str, database: str | None) -> dict:
+def load_plan(name: str, database: str | None, sample: bool = False) -> dict:
     """Merge base, profile, and database into one plan."""
     if name not in profile_names():
         raise InstallError(f"unknown profile '{name}'; choose from: {', '.join(profile_names())}")
@@ -63,6 +66,9 @@ def load_plan(name: str, database: str | None) -> dict:
     if database is not None and database not in databases:
         choices = ", ".join(databases) or "none; this profile has no database"
         raise InstallError(f"unknown database '{database}' for '{name}'; choose from: {choices}")
+    samples = profile.get("samples", {})
+    if sample and database not in samples:
+        raise InstallError(f"'{name}' has no sample app for '{database}'; it has one for: {', '.join(samples) or 'none'}")
     layers = [profile] + ([databases[database]] if database else [])
 
     tools = {tool["name"]: tool for tool in base["tools"]}
@@ -71,6 +77,7 @@ def load_plan(name: str, database: str | None) -> dict:
     return {
         "profile": name,
         "database": database,
+        "sample": samples[database] if sample else None,
         "stack": profile["stack"] + ([databases[database]["label"]] if database else []),
         "baseModules": base["modules"],
         "stackModules": [module for layer in layers for module in layer.get("modules", [])],
@@ -189,6 +196,20 @@ def initial_log(relative: str, entry: str) -> str:
     return f"{header}{marker}\n{entry}"
 
 
+def sample_files(plan: dict) -> dict[str, str]:
+    """Return the sample app, without the build output that running it here leaves behind."""
+    source = ROOT / plan["sample"]
+    ignored = [line.strip("/") for line in plan["gitignore"] if line and line[0] not in "#!"]
+    files = {}
+    for folder, folders, names in os.walk(source):
+        folders[:] = [name for name in folders if not any(fnmatch.fnmatch(name, rule) for rule in ignored)]
+        for name in names:
+            if not any(fnmatch.fnmatch(name, rule) for rule in ignored):
+                path = Path(folder, name)
+                files["app/" + path.relative_to(source).as_posix()] = path.read_text(encoding="utf-8")
+    return files
+
+
 def build_files(plan: dict, name: str) -> dict[str, str]:
     """Return every file of the new project as path -> text."""
     manifest = json.loads(read_text(MANIFEST))
@@ -208,8 +229,15 @@ def build_files(plan: dict, name: str) -> dict[str, str]:
 
     paths = {path for module in modules for path in module["files"]} | set(plan["extraFiles"])
     output = {path: read_text(path) for path in sorted(paths)}
+    if plan["sample"]:
+        output.update(sample_files(plan))
 
-    created = {"starterVersion": manifest["version"], "profile": plan["profile"], "database": plan["database"]}
+    created = {
+        "starterVersion": manifest["version"],
+        "profile": plan["profile"],
+        "database": plan["database"],
+        "sample": bool(plan["sample"]),
+    }
     output[MANIFEST] = to_json({
         "version": "1.0.0",
         "maintainerAssetScan": False,
@@ -223,6 +251,12 @@ def build_files(plan: dict, name: str) -> dict[str, str]:
 
     today = datetime.date.today().isoformat()
     stack = ", ".join(plan["stack"])
+    if plan["sample"]:
+        code_state = "`app/` holds the sample app; replace it with the product"
+        code_step = "`app/` holds a small app that already works. Run `python app/check.py` to test it, then change it into yours. [app/README.md](app/README.md) explains it."
+    else:
+        code_state = "no application code yet"
+        code_step = "Application code goes in `app/`. [app/README.md](app/README.md) names the command that tests it."
     title = f"{today} - Initialize project from Agentic Development Starter"
     output["CHANGELOG.md"] = initial_log("CHANGELOG.md", f"""### {title}
 
@@ -233,7 +267,7 @@ def build_files(plan: dict, name: str) -> dict[str, str]:
 - Affected files: all
 - Related docs: DOC-CHANGELOG.md entry "{title}"
 - Validation: Not run
-- Discrepancies or follow-up: no application code yet
+- Discrepancies or follow-up: {code_state}
 """)
     output["DOC-CHANGELOG.md"] = initial_log("DOC-CHANGELOG.md", f"""### {title}
 
@@ -256,7 +290,7 @@ Describe what this project does and who it is for.
 
 1. Describe the product in [docs/prd.md](docs/prd.md), or drop your documents in `docs/inputs/` and ask your AI tool to use `route-project-inputs`.
 2. Ask it to use `build-feature` for one small end-to-end feature.
-3. Application code goes in `app/`. [app/README.md](app/README.md) names the command that tests it.
+3. {code_step}
 
 ## Working with AI tools
 
@@ -307,14 +341,18 @@ def check_target(target: Path, plan: dict) -> None:
         return
     try:
         created = json.loads((target / MANIFEST).read_text(encoding="utf-8"))["createdWith"]
-        previous = (created["profile"], created["database"])
+        previous = (created["profile"], created["database"], created.get("sample", False))
     except (OSError, ValueError, KeyError, TypeError):
         raise InstallError(
             f"{target} is not empty and was not created by this installer. "
             "For an existing project, follow docs/runbooks/adopting-existing-github.md"
         ) from None
-    if previous != (plan["profile"], plan["database"]):
-        raise InstallError(f"{target} was created with {previous[0]}/{previous[1]}; switching is not supported")
+    if previous != (plan["profile"], plan["database"], bool(plan["sample"])):
+        sample = "with" if previous[2] else "without"
+        raise InstallError(
+            f"{target} was created with {previous[0]}/{previous[1]}, {sample} the sample app; "
+            "switching is not supported. Repeat those options, or choose a new folder"
+        )
 
 
 def write_files(target: Path, files: dict[str, str]) -> tuple[int, list[str]]:
@@ -382,6 +420,7 @@ def main(argv: list[str] | None = None) -> int:
         if action == "new":
             command.add_argument("--into", required=True, help="folder for the new project")
             command.add_argument("--name", help="project name; defaults to the folder name")
+            command.add_argument("--sample", action="store_true", help="start with a small working app")
     args = parser.parse_args(argv)
     try:
         if args.action == "list":
@@ -390,7 +429,7 @@ def main(argv: list[str] | None = None) -> int:
                 databases = ", ".join(profile.get("databases", {})) or "none"
                 print(f"{name}: {profile['description']} Databases: {databases}.")
             return 0
-        plan = load_plan(args.profile, args.database)
+        plan = load_plan(args.profile, args.database, getattr(args, "sample", False))
         if args.action == "doctor":
             return 0 if run_doctor(plan) else 1
         run_new(plan, args.into, args.name)

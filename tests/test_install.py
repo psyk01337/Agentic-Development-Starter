@@ -43,8 +43,8 @@ class NewProjectTest(unittest.TestCase):
         git.start()
         self.addCleanup(git.stop)
 
-    def new(self, database="sqlite", target=None):
-        return run("new", "--profile", "web", "--database", database, "--into", str(target or self.target))
+    def new(self, database="sqlite", target=None, *options):
+        return run("new", "--profile", "web", "--database", database, "--into", str(target or self.target), *options)
 
     def test_project_has_only_the_rules_for_its_stack(self):
         for database, rule in (("sqlite", "sqlite"), ("postgres", "postgresql"), ("mariadb", "mariadb")):
@@ -90,6 +90,35 @@ class NewProjectTest(unittest.TestCase):
         code, output = self.new("postgres")
         self.assertEqual(code, 2)
         self.assertIn("web/sqlite", output)
+        self.assertEqual(snapshot(self.target), before)
+
+    def test_sample_app_is_copied_without_build_output(self):
+        source = self.folder / "sample"
+        for path in ("README.md", "web/page.ts", "web/node_modules/x/index.js", "web/.next/a.js", "api/notes.db"):
+            (source / path).parent.mkdir(parents=True, exist_ok=True)
+            (source / path).write_text(f"sample {path}\n", encoding="utf-8")
+        load_plan = install.load_plan
+
+        def plan_with_fake_sample(*args):
+            return {**load_plan(*args), "sample": str(source)}
+
+        with mock.patch.object(install, "load_plan", plan_with_fake_sample):
+            code, output = self.new("sqlite", None, "--sample")
+        self.assertEqual(code, 0, output)
+        self.assertEqual(set(snapshot(self.target / "app")), {"README.md", "web/page.ts"})
+        self.assertIn("sample README.md", (self.target / "app/README.md").read_text(encoding="utf-8"))
+        self.assertIn("app/check.py", (self.target / "README.md").read_text(encoding="utf-8"))
+
+    def test_sample_is_refused_where_it_does_not_fit(self):
+        code, output = self.new("postgres", None, "--sample")
+        self.assertEqual(code, 2)
+        self.assertIn("sqlite", output)
+        self.assertFalse(self.target.exists())
+        self.new()
+        before = snapshot(self.target)
+        code, output = self.new("sqlite", None, "--sample")
+        self.assertEqual(code, 2)
+        self.assertIn("without the sample app", output)
         self.assertEqual(snapshot(self.target), before)
 
     def test_target_inside_the_starter_is_refused(self):

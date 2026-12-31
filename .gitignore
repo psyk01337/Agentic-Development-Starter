@@ -28,3 +28,8 @@ node_modules/
 dist/
 build/
 
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+

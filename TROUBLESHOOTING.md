@@ -92,7 +92,7 @@ A parent folder holds a `.git` folder, often from running `git init` in the wron
 
 ### "is not empty and was not created by this installer"
 
-`install.py new` only writes to an empty folder or one it created. For existing code, follow `docs/runbooks/adopting-existing-github.md`.
+`install.py new` only writes to an empty folder or one it created with the same options. For existing code, follow `docs/runbooks/adopting-existing-github.md`.
 
 ## Workflow Issues
 ### GitHub Actions not running

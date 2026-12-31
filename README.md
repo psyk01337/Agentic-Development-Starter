@@ -46,7 +46,7 @@ python install.py doctor --profile web
 python install.py new --profile web --database sqlite --into ../my-app
 ```
 
-`doctor` lists the tools you have and the ones you are missing. `new` copies only the files a web project needs and never overwrites anything. For any other stack, follow [Path A in QUICKSTART.md](QUICKSTART.md#path-a--new-app-any-stack).
+`doctor` lists the tools you have and the ones you are missing. `new` copies only the files a web project needs and never overwrites anything. Add `--sample` to start from a [small working app](samples/web/app/README.md) with its tests. For any other stack, follow [Path A in QUICKSTART.md](QUICKSTART.md#path-a--new-app-any-stack).
 
 Then open the new project in VS Code and, in agent mode:
 
@@ -201,6 +201,7 @@ python .github/scripts/agentic_engine.py selftest
 ```text
 install.py                 creates a project for one app type
 profiles/                  what each app type needs
+samples/                   small working apps for `install.py new --sample`
 AGENTS.md                  cross-agent entry point
 .agents/skills/            playbooks, in the folder most AI tools share
 .github/
@@ -241,7 +242,7 @@ Run `python .github/scripts/show_visible_skills.py` to see what the tools on you
 Being clear about the edges saves everyone a bad week.
 
 - **Not a runtime.** No scheduler, no tool broker, no autonomous execution platform. Hermes is a stateful runtime and stays an optional overlay, not a dependency.
-- **Not an app template.** It ships no application code. [QUICKSTART.md](QUICKSTART.md#recommended-web-stack) recommends a web stack, but nothing depends on it.
+- **Not an app template.** The optional web sample shows one way to start. [QUICKSTART.md](QUICKSTART.md#recommended-web-stack) recommends a web stack, but nothing depends on it.
 - **Not enforcement.** Instructions are injected as context; a model can ignore them. Only hooks, validators, and CI actually block anything. Everything else is a contract.
 - **Not autonomous.** It bounds an agent's work and makes it prove it. It does not hand over the decision.
 
