@@ -15,6 +15,8 @@ Adding more skills now would make that worse. Fix how assets are selected and de
 
 ### 1. OpenCode cannot see the skills
 
+**Fixed in manifest 3.0.0** by moving the skills to `.agents/skills`. The finding describes the state before that.
+
 **Measured.** OpenCode 1.19.3 finds **0 of 34** skills in this repo, because it does not search `.github/skills`.
 
 | Setup | Repo skills found |
@@ -23,7 +25,7 @@ Adding more skills now would make that worse. Fix how assets are selected and de
 | Same files in `.agents/skills` | 34 |
 | `opencode.jsonc` with `"skills": {"paths": [".github/skills"]}` | 34 |
 
-**Read.** OpenCode and Hermes load `AGENTS.md`, not `applyTo` instruction files, so the 33 instruction files do not load there automatically either. No single skills folder is documented for every harness: Copilot uses `.github/skills`, Claude `.claude/skills`, Codex `.agents/skills`.
+**Read.** OpenCode and Hermes load `AGENTS.md`, not `applyTo` instruction files, so the 33 instruction files do not load there automatically either. `.agents/skills` is the most widely shared folder: Copilot, OpenCode, Codex, and Hermes document it. Claude Code reads `.claude/skills`.
 
 ### 2. "Disabled by default" does nothing
 

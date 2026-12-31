@@ -20,7 +20,7 @@ Consequences worth knowing:
 
 - `AGENTS.md` and `.github/agent-catalog.md` are different files with different jobs. The root `AGENTS.md` is the cross-agent entry point that harnesses load. `.github/agent-catalog.md` is the agent catalog: repo truth that the README points at and the validators check, not an injected instruction file. The catalog is deliberately not named `AGENTS.md` so the two roles cannot be confused.
 - The root `AGENTS.md` must stay at the repository root. A file named `AGENTS.md` in a subfolder is discovered only as a nested instruction file, which several harnesses leave disabled by default.
-- `AGENTS.md` is a cross-agent format, not a single-vendor one. Copilot, Codex, and the VS Code Local harness read it; Claude Code reads `CLAUDE.md` instead. Keep the root file a thin pointer so the harnesses that read it cannot receive contradictory guidance.
+- `AGENTS.md` is a cross-agent format, not a single-vendor one. Copilot, Codex, and the VS Code Local harness read it; Claude Code reads `CLAUDE.md` instead. OpenCode and Hermes read it too, and it is the only rule file they load by themselves, so it carries the essential rules in short form. Keep it brief and consistent with `core` and `security`, because Copilot loads all three.
 - Always-on content costs tokens on every request. Keep `copilot-instructions.md` a thin router; put detail in `core` or `security` rather than restating the same rule in both.
 - A scoped instruction whose glob never matches a real path is dead weight. Check the glob against the repo's actual layout.
 - Overlapping globs stack. `frontend`, `react`, and `nextjs` all match `**/*.{ts,tsx,js,jsx}`, so enabling all three loads all three for every TypeScript file. That is intentional framework layering, but it is a token cost.
@@ -62,8 +62,8 @@ Cross-reference related entries when code and docs evolve together so discrepanc
 Add or keep:
 
 - `.github/instructions/frontend.instructions.md`
-- `.github/skills/ui-scaffold/SKILL.md`
-- `.github/skills/web-quality/SKILL.md` for accessibility, performance, responsiveness, forms, and browser-compatibility audits
+- `.agents/skills/ui-scaffold/SKILL.md`
+- `.agents/skills/web-quality/SKILL.md` for accessibility, performance, responsiveness, forms, and browser-compatibility audits
 - `.github/agents/tdd-vitest.agent.md` when Vitest is the real test runner
 
 If the repo uses React, also add:
@@ -91,7 +91,7 @@ Prefer narrow `applyTo` patterns for test overlays so they match test files and 
 Add or keep:
 
 - `.github/instructions/backend.instructions.md`
-- `.github/skills/api-scaffold/SKILL.md`
+- `.agents/skills/api-scaffold/SKILL.md`
 
 If the repo uses FastAPI, also add:
 
@@ -150,7 +150,7 @@ Keep database-specific rules in their own overlays so each database can be enabl
 Add:
 
 - `.github/instructions/embedded.instructions.md`
-- `.github/skills/embedded-bringup/SKILL.md`
+- `.agents/skills/embedded-bringup/SKILL.md`
 
 Use these for firmware, board bring-up, RTOS work, drivers, and hardware-in-the-loop testing. Confirm the target, memory and timing budgets, and a recovery path before flashing.
 
@@ -159,7 +159,7 @@ Use these for firmware, board bring-up, RTOS work, drivers, and hardware-in-the-
 Add:
 
 - `.github/instructions/reverse-engineering.instructions.md`
-- `.github/skills/binary-analysis/SKILL.md`
+- `.agents/skills/binary-analysis/SKILL.md`
 
 Use these only for authorized analysis. Keep samples and captures out of the repository and sanitize every artifact before sharing.
 
@@ -168,7 +168,7 @@ Use these only for authorized analysis. Keep samples and captures out of the rep
 Add:
 
 - `.github/instructions/networking.instructions.md`
-- `.github/skills/network-troubleshooting/SKILL.md`
+- `.agents/skills/network-troubleshooting/SKILL.md`
 
 Use these for network configuration, packet analysis, and connectivity troubleshooting. Prefer read-only diagnostics and sanitized captures.
 
@@ -183,7 +183,7 @@ Add or keep the engine-agnostic game overlays:
 - `.github/instructions/gameplay-systems.instructions.md`
 - `.github/instructions/game-performance.instructions.md`
 - `.github/instructions/game-assets-pipeline.instructions.md`
-- `.github/skills/game-design/SKILL.md` for mechanics, core loops, progression, economy, levels, onboarding, and playtesting
+- `.agents/skills/game-design/SKILL.md` for mechanics, core loops, progression, economy, levels, onboarding, and playtesting
 
 For a browser game, add exactly one Phaser overlay matching the installed major version:
 
@@ -253,7 +253,7 @@ The optional approval-gated orchestration overlay is documented in `docs/runbook
 Add only when a repo wants supervised machine delegation to approved specialist agents:
 
 - `.github/agents/delegation-supervisor.agent.md`
-- `.github/skills/supervisor-orchestration/SKILL.md`
+- `.agents/skills/supervisor-orchestration/SKILL.md`
 - `.github/roles/orchestration-policy.json`
 - `docs/runbooks/supervisor-orchestration.md`
 

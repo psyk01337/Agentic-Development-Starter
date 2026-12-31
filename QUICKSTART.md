@@ -181,12 +181,11 @@ Goals: <goal 1>, <goal 2>, <goal 3>.
 
 ## Using OpenCode
 
-OpenCode reads `AGENTS.md` but does not look in `.github/skills` or `.github/instructions`. Create `opencode.jsonc` in the project root:
+OpenCode finds `AGENTS.md` and the skills in `.agents/skills` by itself. It does not read `.github/instructions`, so list the rules you want in `opencode.jsonc` in the project root:
 
 ```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
-  "skills": { "paths": [".github/skills"] },
   "instructions": [
     ".github/instructions/core.instructions.md",
     ".github/instructions/security.instructions.md"
@@ -194,10 +193,20 @@ OpenCode reads `AGENTS.md` but does not look in `.github/skills` or `.github/ins
 }
 ```
 
-Run `opencode debug skill` to confirm that the skills are listed. Checked with OpenCode 1.19.3.
+Run `python .github/scripts/show_visible_skills.py` to confirm that the skills are found. Checked with OpenCode 1.19.3.
 
 - Add the rules for your own stack to `instructions`. OpenCode loads them on every request, not by file type, so keep the list short.
 - This repo's command hooks do not run in OpenCode. Set its own [permissions](https://opencode.ai/docs/permissions/) before letting it run commands.
+
+## Using Hermes
+
+Hermes reads `AGENTS.md`. Its documentation says it also reads `.agents/skills`, but only after you approve the project once. Read the skills first, then run this in the project root:
+
+```bash
+hermes skills trust
+```
+
+This has not been tested with this starter yet.
 
 ## Path B — Existing App
 1. Read `docs/runbooks/adopting-existing-github.md`.

@@ -23,7 +23,7 @@ Legend:
 | GitHub issues/PRs | Direct or GitHub extension | Direct | Direct | MCP or CLI | MCP or CLI | Direct or MCP | MCP or CLI | MCP or runtime tool |
 | MCP tools | Direct in VS Code | Unknown | Unknown | Direct | MCP bridge | Direct | Direct | Runtime bridge |
 | Hooks/policies | Repo convention plus editor/runtime support | Repo convention and CI | Repo convention | Repo convention | Repo convention | Repo convention | Repo convention | Runtime plus repo convention |
-| Skills | Direct VS Code customization | Repo convention | Repo convention | Repo convention | Repo convention | Repo convention | Repo convention | Runtime convention |
+| Skills in `.agents/skills` | Direct | Direct | Direct | Repo convention (reads `.claude/skills`) | Direct | Unknown | Direct | Direct after `hermes skills trust` |
 | Prompt files | Direct VS Code customization | Repo convention | Repo convention | Repo convention | Repo convention | Direct or repo convention | Repo convention | Runtime convention |
 | Custom agents | Direct VS Code customization | Repo convention | Unsupported or repo convention | Repo convention | Repo convention | Direct or repo convention | Repo convention | Runtime convention |
 | Delegate subagent | Direct (`agent` tool plus an `agents:` allow-list; nested delegation off by default) | Unknown | Unsupported | Repo convention | Repo convention | Unknown | Unknown | Runtime tool |
@@ -34,7 +34,7 @@ Legend:
 
 ### GitHub Copilot VS Code Agent Mode
 
-- Best fit for this starter's `.github/prompts`, `.github/instructions`, `.github/agents`, and `.github/skills` assets.
+- Best fit for this starter's `.github/prompts`, `.github/instructions`, `.github/agents`, and `.agents/skills` assets.
 - MCP servers must remain disabled until reviewed.
 - Hook policy still needs runtime/editor support or CI validation to enforce outside the local agent loop.
 - Custom agents support `handoffs` for guided transitions and `agents` for declaring which agents the `agent` tool may invoke as subagents. Verified against the VS Code custom-agents documentation, revision dated 2026-09-09, on 2026-09-14.

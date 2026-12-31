@@ -109,7 +109,7 @@ Increment when:
       "when": "Repositories using NewStack framework",
       "files": [
         ".github/instructions/newstack.instructions.md",
-        ".github/skills/newstack-helper/SKILL.md"
+        ".agents/skills/newstack-helper/SKILL.md"
       ]
     }
   ]
@@ -246,7 +246,7 @@ Each module must have:
 - Paths must use forward slashes (`/`)
 - Paths must not contain wildcards
 - All listed files must exist in the repository
-- Every file under an asset directory must be listed; the scanned directories are `.github/agents`, `.github/prompts`, `.github/skills`, `.github/instructions`, `.github/schema`, `.github/examples`, `.github/scripts`, `.github/roles`, `.github/hooks`, `.github/workflows`, `.vscode`, `docs/adr`, `docs/runbooks`, `evals/tasks`, and `evals/expected`. Root tooling such as `Makefile`, `.gitignore`, and `.pre-commit-config.yaml` stays outside any module on purpose.
+- Every file under an asset directory must be listed; the scanned directories are `.github/agents`, `.github/prompts`, `.agents/skills`, `.github/instructions`, `.github/schema`, `.github/examples`, `.github/scripts`, `.github/roles`, `.github/hooks`, `.github/workflows`, `.vscode`, `docs/adr`, `docs/runbooks`, `evals/tasks`, and `evals/expected`. Root tooling such as `Makefile`, `.gitignore`, and `.pre-commit-config.yaml` stays outside any module on purpose.
 - No duplicate file paths across modules
 
 ### Module ID Rules
@@ -319,7 +319,7 @@ Before adding a file to a module, consider:
   "when": "Repositories using React",
   "files": [
     ".github/instructions/react.instructions.md",
-    ".github/skills/react-component/SKILL.md"
+    ".agents/skills/react-component/SKILL.md"
   ]
 }
 ```
@@ -351,7 +351,7 @@ Before adding a file to a module, consider:
   "when": "Repositories that want approval-gated handoffs",
   "files": [
     ".github/agents/orchestration-coordinator.agent.md",
-    ".github/skills/approval-gated-handoffs/SKILL.md",
+    ".agents/skills/approval-gated-handoffs/SKILL.md",
     ".github/schema/approval-gated-handoff-envelope.schema.json",
     "docs/runbooks/approval-gated-handoffs.md",
     "docs/adr/0001-approval-gated-orchestration-overlay.md"

@@ -579,6 +579,7 @@ copy_fixture_root() {
   local target="$1"
   mkdir -p "${target}"
   cp -R "${REPO_ROOT}/.github" "${target}/.github"
+  cp -R "${REPO_ROOT}/.agents" "${target}/.agents"
   cp -R "${REPO_ROOT}/docs" "${target}/docs"
   # The hook audit log is machine-local state, not repository truth, and no
   # fixture reads it. Prune it before any fixture runs so a fixture copy never

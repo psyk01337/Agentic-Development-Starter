@@ -11,6 +11,7 @@
 function Copy-FixtureRoot([string]$Target) {
   New-Item -ItemType Directory -Path $Target -Force | Out-Null
   Copy-Item -Path (Join-Path $RepoRoot ".github") -Destination (Join-Path $Target ".github") -Recurse -Force
+  Copy-Item -Path (Join-Path $RepoRoot ".agents") -Destination (Join-Path $Target ".agents") -Recurse -Force
   Copy-Item -Path (Join-Path $RepoRoot "docs") -Destination (Join-Path $Target "docs") -Recurse -Force
   # The hook audit log is machine-local state, not repository truth, and no
   # fixture reads it. Prune it before any fixture runs so a fixture copy never

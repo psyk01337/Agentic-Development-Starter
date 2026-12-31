@@ -123,7 +123,7 @@ chmod +x evals/*.sh
 **Problem**: Skill doesn't execute or shows errors
 
 **Solution**:
-1. Ensure skill is in `.github/skills/<skill-name>/SKILL.md`
+1. Ensure skill is in `.agents/skills/<skill-name>/SKILL.md`
 2. Skill directory must be lowercase with hyphens
 3. File must have YAML frontmatter with `name` and `description`
 4. Run validation: `bash .github/scripts/check-starter-skills.sh`
@@ -138,13 +138,19 @@ chmod +x evals/*.sh
 3. File must contain required sections: Context To Inspect First, Deliverables, Safety Boundaries, Expected Output
 4. Run validation: `bash .github/scripts/check-prompt-contracts.sh`
 
-### OpenCode does not find any skills
+### A tool does not find the skills
 
-**Problem**: OpenCode ignores the skills, or `opencode debug skill` lists only its built-in one
+**Problem**: Copilot, OpenCode, or Hermes ignores the skills
 
-**Cause**: OpenCode does not search `.github/skills`.
+**Solution**: Ask the tools on your machine what they can see:
 
-**Solution**: Add the `opencode.jsonc` file from [QUICKSTART.md](QUICKSTART.md#using-opencode), restart OpenCode, and run `opencode debug skill` again.
+```bash
+python .github/scripts/show_visible_skills.py
+```
+
+- **Projects made before manifest 3.0.0** keep skills in `.github/skills`, which OpenCode and Hermes do not read. Move that folder to `.agents/skills` and copy the newer `.github/scripts/`, whose checks expect the new path. Update the paths in `.github/starter-modules.json`, and do not keep both copies.
+- **Hermes** needs `hermes skills trust` once per project.
+- Restart the tool after moving files.
 
 ### OpenCode works in the wrong folder
 

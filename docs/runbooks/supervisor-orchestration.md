@@ -18,7 +18,7 @@ The overlay only adds supervised delegation for repos that explicitly opt in.
 ## Module Files
 
 - `.github/agents/delegation-supervisor.agent.md`
-- `.github/skills/supervisor-orchestration/SKILL.md`
+- `.agents/skills/supervisor-orchestration/SKILL.md`
 - `.github/roles/orchestration-policy.json`
 - `.github/schema/delegation-plan.schema.json`
 - `.github/examples/supervisor-orchestration/complex-feature-delegation-plan.json`

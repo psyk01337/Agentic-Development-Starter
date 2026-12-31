@@ -1,5 +1,5 @@
 {
-  "version": "2.21.4",
+  "version": "3.0.0",
   "maintainerAssetScan": true,
   "description": "Composable module manifest for this agentic development starter.",
   "modules": [
@@ -49,6 +49,7 @@
         ".github/scripts/check-agentic-engine.ps1",
         ".github/scripts/check-agentic-engine.sh",
         ".github/scripts/agentic_engine.py",
+        ".github/scripts/show_visible_skills.py",
         "docs/adr/0000-template.md",
         "docs/adr/0009-hook-governed-loop.md",
         "docs/adr/0010-one-active-run-per-checkout.md",
@@ -151,23 +152,23 @@
       "defaultEnabled": true,
       "when": "Repositories that want reusable workflow playbooks",
       "files": [
-        ".github/skills/adr-authoring/SKILL.md",
-        ".github/skills/bug-triage/SKILL.md",
-        ".github/skills/pr-review/SKILL.md",
-        ".github/skills/qa-test-plan/SKILL.md",
-        ".github/skills/security-check/SKILL.md",
-        ".github/skills/release-notes/SKILL.md",
-        ".github/skills/session-compaction/SKILL.md",
-        ".github/skills/memory-curation/SKILL.md",
-        ".github/skills/repo-onboarding/SKILL.md",
-        ".github/skills/ci-failure-debugging/SKILL.md",
-        ".github/skills/migration-planning/SKILL.md",
-        ".github/skills/tool-surface-audit/SKILL.md",
-        ".github/skills/problem-structuring/SKILL.md",
-        ".github/skills/database-migration/SKILL.md",
-        ".github/skills/dependency-upgrade/SKILL.md",
-        ".github/skills/refactor-safely/SKILL.md",
-        ".github/skills/threat-modeling/SKILL.md"
+        ".agents/skills/adr-authoring/SKILL.md",
+        ".agents/skills/bug-triage/SKILL.md",
+        ".agents/skills/pr-review/SKILL.md",
+        ".agents/skills/qa-test-plan/SKILL.md",
+        ".agents/skills/security-check/SKILL.md",
+        ".agents/skills/release-notes/SKILL.md",
+        ".agents/skills/session-compaction/SKILL.md",
+        ".agents/skills/memory-curation/SKILL.md",
+        ".agents/skills/repo-onboarding/SKILL.md",
+        ".agents/skills/ci-failure-debugging/SKILL.md",
+        ".agents/skills/migration-planning/SKILL.md",
+        ".agents/skills/tool-surface-audit/SKILL.md",
+        ".agents/skills/problem-structuring/SKILL.md",
+        ".agents/skills/database-migration/SKILL.md",
+        ".agents/skills/dependency-upgrade/SKILL.md",
+        ".agents/skills/refactor-safely/SKILL.md",
+        ".agents/skills/threat-modeling/SKILL.md"
       ]
     },
     {
@@ -225,8 +226,8 @@
       "when": "Repositories with JavaScript or TypeScript UI code",
       "files": [
         ".github/instructions/frontend.instructions.md",
-        ".github/skills/ui-scaffold/SKILL.md",
-        ".github/skills/web-quality/SKILL.md"
+        ".agents/skills/ui-scaffold/SKILL.md",
+        ".agents/skills/web-quality/SKILL.md"
       ]
     },
     {
@@ -272,7 +273,7 @@
       "when": "Repositories with Python services or SQL assets",
       "files": [
         ".github/instructions/backend.instructions.md",
-        ".github/skills/api-scaffold/SKILL.md"
+        ".agents/skills/api-scaffold/SKILL.md"
       ]
     },
     {
@@ -403,7 +404,7 @@
       "when": "Repositories that want approval-gated auto-handoffs while keeping guided handoffs as the core default",
       "files": [
         ".github/agents/orchestration-coordinator.agent.md",
-        ".github/skills/approval-gated-handoffs/SKILL.md",
+        ".agents/skills/approval-gated-handoffs/SKILL.md",
         ".github/schema/approval-gated-handoff-envelope.schema.json",
         ".github/examples/approval-gated-handoffs/approved-tech-planner-to-senior-software-engineer.json",
         ".github/examples/approval-gated-handoffs/pending-architecture-reviewer-to-senior-software-engineer.json",
@@ -422,14 +423,14 @@
       "when": "Repositories that want a supervisor to delegate bounded tasks to approved specialist agents while keeping guided handoffs as the core default",
       "files": [
         ".github/agents/delegation-supervisor.agent.md",
-        ".github/skills/supervisor-orchestration/SKILL.md",
-        ".github/skills/verification-evidence-loop/SKILL.md",
-        ".github/skills/adversarial-review/SKILL.md",
-        ".github/skills/arena-bakeoff/SKILL.md",
-        ".github/skills/swarm/SKILL.md",
-        ".github/skills/prose-cleanup/SKILL.md",
-        ".github/skills/decision-trail/SKILL.md",
-        ".github/skills/repair-loop/SKILL.md",
+        ".agents/skills/supervisor-orchestration/SKILL.md",
+        ".agents/skills/verification-evidence-loop/SKILL.md",
+        ".agents/skills/adversarial-review/SKILL.md",
+        ".agents/skills/arena-bakeoff/SKILL.md",
+        ".agents/skills/swarm/SKILL.md",
+        ".agents/skills/prose-cleanup/SKILL.md",
+        ".agents/skills/decision-trail/SKILL.md",
+        ".agents/skills/repair-loop/SKILL.md",
         ".github/roles/orchestration-policy.json",
         ".github/schema/delegation-plan.schema.json",
         ".github/examples/supervisor-orchestration/complex-feature-delegation-plan.json",
@@ -503,8 +504,8 @@
         ".github/instructions/gameplay-systems.instructions.md",
         ".github/instructions/game-performance.instructions.md",
         ".github/instructions/game-assets-pipeline.instructions.md",
-        ".github/skills/game-perf-triage/SKILL.md",
-        ".github/skills/game-design/SKILL.md",
+        ".agents/skills/game-perf-triage/SKILL.md",
+        ".agents/skills/game-design/SKILL.md",
         ".github/prompts/design-game-system.prompt.md",
         ".github/prompts/implement-game-mechanic.prompt.md",
         ".github/prompts/profile-game-performance.prompt.md",
@@ -541,7 +542,7 @@
       "when": "Repositories with embedded firmware, MCU or SoC targets, or hardware bring-up work",
       "files": [
         ".github/instructions/embedded.instructions.md",
-        ".github/skills/embedded-bringup/SKILL.md"
+        ".agents/skills/embedded-bringup/SKILL.md"
       ]
     },
     {
@@ -551,7 +552,7 @@
       "when": "Repositories doing authorized binary, firmware, or protocol reverse engineering",
       "files": [
         ".github/instructions/reverse-engineering.instructions.md",
-        ".github/skills/binary-analysis/SKILL.md"
+        ".agents/skills/binary-analysis/SKILL.md"
       ]
     },
     {
@@ -561,7 +562,7 @@
       "when": "Repositories working on network configuration, packet analysis, or connectivity troubleshooting",
       "files": [
         ".github/instructions/networking.instructions.md",
-        ".github/skills/network-troubleshooting/SKILL.md"
+        ".agents/skills/network-troubleshooting/SKILL.md"
       ]
     }
   ]

@@ -4,7 +4,7 @@
 - Date: 2026-09-14
 - Approved: 2026-09-23 by the repository maintainer (user), after the architecture review passed with conditions F1-F4, which the 2026-09-14 amendment resolved in this ADR's own text
 - Owners: Team
-- Related: `docs/adr/0004-adapter-bound-delegation.md` (Phase 6), `docs/adr/0003-supervisor-orchestration-overlay.md`, `.github/roles/orchestration-policy.json`, `.github/scripts/check-supervisor-orchestration.sh`, `.github/scripts/check-supervisor-orchestration.ps1`, `.github/agents/delegation-supervisor.agent.md`, `.github/skills/supervisor-orchestration/SKILL.md`, `docs/runbooks/supervisor-orchestration.md`
+- Related: `docs/adr/0004-adapter-bound-delegation.md` (Phase 6), `docs/adr/0003-supervisor-orchestration-overlay.md`, `.github/roles/orchestration-policy.json`, `.github/scripts/check-supervisor-orchestration.sh`, `.github/scripts/check-supervisor-orchestration.ps1`, `.github/agents/delegation-supervisor.agent.md`, `.agents/skills/supervisor-orchestration/SKILL.md`, `docs/runbooks/supervisor-orchestration.md`
 
 ## Context
 

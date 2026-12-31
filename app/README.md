@@ -1,6 +1,6 @@
 # Application Source
 
-Everything the product actually does lives here. The rest of the repository is the workflow layer that governs how it gets built: instructions in `.github/instructions/`, roles in `.github/agents/`, playbooks in `.github/skills/`, and decisions in `docs/`.
+Everything the product actually does lives here. The rest of the repository is the workflow layer that governs how it gets built: instructions in `.github/instructions/`, roles in `.github/agents/`, playbooks in `.agents/skills/`, and decisions in `docs/`.
 
 Keep the split clean. Do not put workflow assets in this folder, and do not put application code outside it.
 

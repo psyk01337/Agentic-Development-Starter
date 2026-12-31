@@ -119,7 +119,7 @@ Most agent setups fail by putting everything in one giant instruction file. This
 | --- | --- | --- |
 | A rule that must apply every session | **Instruction** | `.github/instructions/` |
 | A repeatable one-off task | **Prompt** | `.github/prompts/` |
-| A bounded, format-sensitive playbook | **Skill** | `.github/skills/` |
+| A bounded, format-sensitive playbook | **Skill** | `.agents/skills/` |
 | A recurring role that needs judgment | **Agent** | `.github/agents/` |
 | A durable decision with tradeoffs | **ADR** | [docs/adr/](docs/adr/) |
 | An operational procedure | **Runbook** | [docs/runbooks/](docs/runbooks/) |
@@ -195,11 +195,12 @@ python .github/scripts/agentic_engine.py selftest
 
 ```text
 AGENTS.md                  cross-agent entry point
+.agents/skills/            playbooks, in the folder most AI tools share
 .github/
   copilot-instructions.md  always-on baseline
   agent-catalog.md         roles, handoff contract, delegation triggers
   instructions/            rules, loaded by path scope
-  prompts/  skills/        workflows and playbooks
+  prompts/                 one-off workflows
   agents/                  specialist definitions
   hooks/                   command guardrails
   scripts/                 validation, in Bash and PowerShell
@@ -222,10 +223,10 @@ LICENSE                    MIT
 | Agent | `AGENTS.md` | Rules in `.github/instructions/` | Skills | This repo's hooks |
 | --- | --- | --- | --- | --- |
 | **GitHub Copilot in VS Code** | Yes | Yes | Yes | Yes |
-| **OpenCode** | Yes | With config, always on rather than by path | With config | No, use its own permissions |
-| **Hermes** | Yes | No | Not checked | No |
+| **OpenCode** | Yes | With config, always on rather than by path | Yes | No, use its own permissions |
+| **Hermes** | Yes | No | After `hermes skills trust`, per its docs | No |
 
-OpenCode finds none of the 34 skills until you add a short config file; see [QUICKSTART.md](QUICKSTART.md#using-opencode). Other agents are compared in the [tool surface matrix](docs/runbooks/tool-surface-matrix.md).
+Run `python .github/scripts/show_visible_skills.py` to see what the tools on your machine can find. OpenCode setup is in [QUICKSTART.md](QUICKSTART.md#using-opencode). Other agents are compared in the [tool surface matrix](docs/runbooks/tool-surface-matrix.md).
 
 ---
 
@@ -315,7 +316,7 @@ Also include a `## Handoff Memory Contract` section. An agent that skips the all
 
 In order. The reasons are in [repo-analysis.md](docs/repo-analysis.md).
 
-1. **Every agent sees the kit.** Skills and rules load in OpenCode as well as Copilot.
+1. **Every agent sees the kit.** Skills are shared now; stack rules still load by file type only in Copilot.
 2. **Profiles and an installer.** Choose an app type and get only its files. Web applications come first, then Rust.
 3. **One entry point.** A single `start` skill picks the right playbook and says how the result will be proven.
 4. **More app types.** Browser games, mobile, native games, and assembly.

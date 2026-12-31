@@ -151,7 +151,7 @@ elif scan_setting:
     asset_dirs = [
         ".github/agents",
         ".github/prompts",
-        ".github/skills",
+        ".agents/skills",
         ".github/instructions",
         ".github/schema",
         ".github/examples",
@@ -198,7 +198,7 @@ if scan_setting:
         def count_glob(directory: pathlib.Path, pattern: str) -> int:
             return len(list(directory.glob(pattern))) if directory.is_dir() else 0
 
-        skills_dir = repo_root / ".github/skills"
+        skills_dir = repo_root / ".agents/skills"
         engine_path = repo_root / ".github/scripts/agentic_engine.py"
         derived = {
             "instructions": count_glob(repo_root / ".github/instructions", "*.md"),

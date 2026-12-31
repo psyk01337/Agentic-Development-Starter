@@ -16,7 +16,7 @@ Use this skill when a task must keep iterating until verification passes, and it
 - `.github/roles/orchestration-policy.json` — `retryPolicy`, approval categories, and `evidenceRequirements`.
 - `.github/scripts/agentic_engine.py` — the deterministic state machine and its self-tests.
 - `docs/runbooks/agentic-engine.md` — command reference and state contract.
-- `.github/skills/verification-evidence-loop/SKILL.md` — how to produce `VERIFIED` / `NOT_VERIFIED` / `INCONCLUSIVE`.
+- `.agents/skills/verification-evidence-loop/SKILL.md` — how to produce `VERIFIED` / `NOT_VERIFIED` / `INCONCLUSIVE`.
 
 ## The Loop
 
