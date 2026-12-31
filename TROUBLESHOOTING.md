@@ -94,7 +94,40 @@ A parent folder holds a `.git` folder, often from running `git init` in the wron
 
 `install.py new` only writes to an empty folder or one it created with the same options. For existing code, follow `docs/runbooks/adopting-existing-github.md`.
 
+### A project has older rules than the starter
+
+A project keeps the files it was created with. Fixes made in the starter later, such as those to the command safety rules on 2026-12-31, do not reach it by themselves.
+
+1. Update the starter with `git pull`.
+2. In the starter, run the `install.py new` command again with the options you used before. It changes nothing you have, adds files that are missing, and lists the rest:
+
+   ```text
+   Kept your version of 5 changed files: .github/hooks/policy-rules.tsv, ...
+   ```
+
+3. For each listed file that you did not edit yourself, copy the starter's version over it. Merge the ones you did edit by hand.
+4. Run the full check in the project, then commit.
+
+`README.md`, `CHANGELOG.md`, and `app/` are yours; leave them as they are.
+
+## Sample App Issues
+
+### "is already used, make sure that nothing is running on the port"
+
+The browser tests start the app on ports 3100 and 3101 and the API on 8100. Another program, or a test run that was interrupted, holds one of them. Close it, then run `python app/check.py` again. To find it on Windows:
+
+```powershell
+Get-NetTCPConnection -LocalPort 3100,3101,8100 -State Listen | Select-Object LocalPort, OwningProcess
+```
+
+"No matching MSFT_NetTCPConnection objects found" means that all three ports are free.
+
+### "the API changed, so its front-end types were regenerated"
+
+This is a stop, not a failure. The check wrote new TypeScript types to match your API. Review them with `git diff`, then run the check again.
+
 ## Workflow Issues
+
 ### GitHub Actions not running
 
 **Problem**: Workflows don't trigger on push or pull request
@@ -215,6 +248,7 @@ Check `info.directory` in the export. Permissions you checked in one folder do n
 **Cause**: It matched a rule in `.github/hooks/policy-rules.tsv`, such as a forced recursive delete, or it writes outside the active run's allowed files.
 
 **Solution**: Use the safer alternative named in the message, or run the command yourself after reading it. Do not have the agent reword a command to get past the rule. If the rule is wrong, change it in `policy-rules.tsv` and run the hook check.
+
 ### Hook policy tests fail
 
 **Problem**: Hook policy tests fail with unexpected results
@@ -223,7 +257,7 @@ Check `info.directory` in the export. Permissions you checked in one folder do n
 1. Check `.github/hooks/policy-rules.tsv` for syntax errors
 2. Ensure TSV file uses tabs (not spaces) as delimiters
 3. Verify regex patterns are valid PCRE syntax
-4. Run tests: `bash .github/scripts/check-hook-policy.sh`
+4. Run tests: `bash .github/scripts/check-hook-policy.sh`, or on Windows `pwsh -NoProfile -File .github/scripts/check-hook-policy.ps1`. The Bash version fails in Git Bash on Windows because of its `/c/...` paths.
 
 ### Pre-tool policy not blocking
 
@@ -234,6 +268,8 @@ Check `info.directory` in the export. Permissions you checked in one folder do n
 2. Check that policy rules are loaded correctly
 3. Verify the hook is configured in your agent runtime
 4. Test manually: `echo "rm -rf /" | bash .github/hooks/scripts/pre-tool-policy.sh`
+5. Check the age of the project. Rules from before 2026-12-31 miss some spellings, and on Linux and macOS they check only the first line of a command. See [Update a project](#a-project-has-older-rules-than-the-starter).
+6. Know the limits. A command inside quotes, a variable, or a script file is not checked, and OpenCode and Hermes do not run these hooks at all.
 
 ## MCP Issues
 
@@ -286,7 +322,7 @@ Check `info.directory` in the export. Permissions you checked in one folder do n
 **Problem**: Validation takes too long to complete
 
 **Solution**:
-The checks run one after another. The full PowerShell run takes about 95 seconds, and `check-supervisor-orchestration` is more than half of that.
+The checks run one after another. The full PowerShell run takes about 75 to 95 seconds, and `check-supervisor-orchestration` is more than half of that.
 
 1. While working, run only the check that covers your change, such as `check-markdown-quality` for docs
 2. Run the full check once before you commit

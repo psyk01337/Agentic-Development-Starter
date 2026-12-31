@@ -24,6 +24,17 @@ Use this log for changes to documentation assets such as Markdown, text files, A
 
 ## Entries
 
+### 2026-12-31 - Bring the guides up to date with the installer, sample app, and hook fixes
+
+- Area: README, quickstart, troubleshooting, repository analysis
+- Change type: docs, reference
+- Summary: the README roadmap no longer announces the sample web app as upcoming, and names the CI workflow that tests it. TROUBLESHOOTING explains how to bring a project up to date with later starter fixes, what to do when a sample app port is busy or the API types changed, which hook check to use on Windows, and what the hooks cannot see. The repository analysis marks which findings are fixed.
+- Reason: the guides described the state before the sample app and the hook fixes, and nothing said that existing projects keep their old safety rules.
+- Affected files: README.md, QUICKSTART.md, TROUBLESHOOTING.md, docs/repo-analysis.md, DOC-CHANGELOG.md
+- Related code: None. The features have their own entries in CHANGELOG.md
+- Review status: pending-review
+- Discrepancies or follow-up: updating a project is still manual. The steps were tested on a project made with manifest 3.2.0 before the hook fixes
+
 ### 2026-12-31 - Describe what the command rules catch and miss
 
 - Area: docs/runbooks/hooks.md

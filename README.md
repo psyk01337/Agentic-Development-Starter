@@ -190,7 +190,7 @@ bash .github/scripts/check-approval-gated-orchestration.sh
 python .github/scripts/agentic_engine.py selftest
 ```
 
-`make validate` runs the Bash umbrella, `make validate-ps` the PowerShell one, and `make check-all` every individual check. CI runs [validation.yml](.github/workflows/validation.yml) and [skill-contract-tests.yml](.github/workflows/skill-contract-tests.yml), so a local pass and a green PR check assert the same thing.
+`make validate` runs the Bash umbrella, `make validate-ps` the PowerShell one, and `make check-all` every individual check. CI runs [validation.yml](.github/workflows/validation.yml) and [skill-contract-tests.yml](.github/workflows/skill-contract-tests.yml), so a local pass and a green PR check assert the same thing. [installer.yml](.github/workflows/installer.yml) also creates web projects on Linux and Windows, and runs the sample app's own tests.
 
 </details>
 
@@ -239,6 +239,7 @@ Run `python .github/scripts/show_visible_skills.py` to see what the tools on you
 ---
 
 ## What this is not
+
 Being clear about the edges saves everyone a bad week.
 
 - **Not a runtime.** No scheduler, no tool broker, no autonomous execution platform. Hermes is a stateful runtime and stays an optional overlay, not a dependency.
@@ -316,7 +317,7 @@ Also include a `## Handoff Memory Contract` section. An agent that skips the all
 | [adopting-existing-github.md](docs/runbooks/adopting-existing-github.md) | Merging into an existing repo |
 | [app/README.md](app/README.md) | Where your application goes, and how to verify it |
 | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | When a check or a run is unhappy |
-| [repo-analysis.md](docs/repo-analysis.md) | Known weaknesses, with evidence, and what comes next |
+| [repo-analysis.md](docs/repo-analysis.md) | Weaknesses found on 2026-12-30, with evidence, and which are fixed |
 
 ---
 
@@ -325,7 +326,7 @@ Also include a `## Handoff Memory Contract` section. An agent that skips the all
 In order. The reasons are in [repo-analysis.md](docs/repo-analysis.md).
 
 1. **Every agent sees the kit.** Skills are shared now; stack rules still load by file type only in Copilot.
-2. **More profiles for the installer.** Web works now. A sample web app comes next, then Rust.
+2. **More profiles for the installer.** Web works now, with a tested sample app. Rust comes next.
 3. **One entry point.** A single `start` skill picks the right playbook and says how the result will be proven.
 4. **More app types.** Browser games, mobile, native games, and assembly.
 5. **Measured benefit.** Run the evals with a real model, with the kit and without it.
