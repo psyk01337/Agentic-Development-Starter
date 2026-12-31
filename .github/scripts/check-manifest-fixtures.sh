@@ -14,14 +14,15 @@ REPO_ROOT="${1:-$(cd "${SCRIPT_DIR}/../.." && pwd)}"
 python3 - "${REPO_ROOT}" <<'PY'
 import json
 import pathlib
-import re
 import shutil
 import subprocess
 import sys
 import tempfile
 
 repo_root = pathlib.Path(sys.argv[1]).resolve()
-ignore = shutil.ignore_patterns(".git", ".forlocal", ".agentic", "__pycache__")
+ignore = shutil.ignore_patterns(
+    ".git", ".forlocal", ".agentic", "__pycache__", "node_modules", ".venv", ".next"
+)
 
 
 def mutate_readme_badge(tree):
@@ -36,6 +37,10 @@ def mutate_readme_badge(tree):
 def mutate_app_placeholder(tree):
     (tree / "app/src").mkdir(parents=True, exist_ok=True)
     (tree / "app/src/probe.js").write_text("export const probe = 1;\n", encoding="utf-8")
+    # Written here because a real project has already replaced the placeholder.
+    (tree / "app/README.md").write_text(
+        "<the command that runs this project's tests>\n", encoding="utf-8"
+    )
     return "placeholder verification command"
 
 
@@ -48,15 +53,9 @@ def mutate_intake(tree):
 def mutate_prd_source(tree):
     (tree / "docs/inputs").mkdir(parents=True, exist_ok=True)
     (tree / "docs/inputs/probe-intake.md").write_text("# probe\n", encoding="utf-8")
-    prd = tree / "docs/prd.md"
-    prd.write_text(
-        re.sub(
-            r"(?m)^\|\s*Source\s*\|.*$",
-            "| Source | `docs/inputs/probe-intake.md` |",
-            prd.read_text(encoding="utf-8"),
-            count=1,
-        ),
-        encoding="utf-8",
+    # Written whole because a real project has already filled in its PRD.
+    (tree / "docs/prd.md").write_text(
+        "| Source | `docs/inputs/probe-intake.md` |\n\n<unfilled>\n", encoding="utf-8"
     )
     return "names a concrete source"
 

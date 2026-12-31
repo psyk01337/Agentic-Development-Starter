@@ -24,6 +24,17 @@ Use this log for changes to source code, scripts, infrastructure-as-code, build 
 
 ## Entries
 
+### 2026-12-31 - Add a project installer and make the checks work in real projects
+
+- Area: installer, validators, CI
+- Change type: feature, fix, test
+- Summary: manifest 3.1.0 adds `install.py` with `list`, `doctor`, and `new`, a `web` profile, tests, and an Installer workflow on Linux and Windows. The checks now also pass in a project that trimmed its stack: `check-evals` reports a skip when evals were never installed, `check-agentic-engine` requires every language family only in the starter, the Markdown and fixture checks ignore `node_modules`, `.venv`, and `.next`, and the fixtures no longer depend on an unfilled `app/README.md` or `docs/prd.md`. The engine's `archive` command works on Python 3.9 again.
+- Reason: a clone loads the rules of every stack, and following the starter's own setup steps made its checks fail.
+- Affected files: install.py, profiles/**, tests/test_install.py, .github/workflows/installer.yml, .github/starter-modules.json, .github/scripts/agentic_engine.py, .github/scripts/check-{evals,agentic-engine,markdown-quality,manifest-fixtures}.{sh,ps1}
+- Related docs: DOC-CHANGELOG.md entry "2026-12-31 - Document the installer"
+- Validation: `python -m unittest tests.test_install`; full PowerShell check in the starter and in a generated project holding code, dependencies, and a filled-in PRD; tests and the full Bash check in both on Linux with Python 3.9
+- Discrepancies or follow-up: only the `web` profile exists, and it generates no application code. `new` cannot switch the profile or database of an existing project.
+
 ### 2026-12-30 - Move skills to the folder AI tools share
 
 - Area: skills, module manifest, validators

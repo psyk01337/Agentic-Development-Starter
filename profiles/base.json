@@ -1,0 +1,79 @@
+{
+  "description": "Everything every project gets. Profiles add to this.",
+  "modules": [
+    "core-baseline",
+    "core-governance",
+    "core-ci-validation",
+    "core-guardrails",
+    "core-agents",
+    "workflow-prompts",
+    "workflow-skills",
+    "editor-templates",
+    "overlay-ci",
+    "overlay-vitest-tdd",
+    "overlay-approval-gated-orchestration",
+    "overlay-supervisor-orchestration",
+    "overlay-autonomous-execution"
+  ],
+  "extraFiles": [".gitattributes", "app/README.md", "docs/inputs/README.md", "docs/prd.md"],
+  "excludeFiles": ["docs/ARCHITECTURE.md"],
+  "gitignore": [
+    "# OS files",
+    ".DS_Store",
+    "Thumbs.db",
+    "",
+    "# Secrets",
+    ".env",
+    ".env.*",
+    "!.env.example",
+    "",
+    "# Local workflow state",
+    ".github/hooks/logs/",
+    ".agentic/state/",
+    "agentic-disabled/",
+    "",
+    "# Python",
+    "__pycache__/",
+    "*.pyc"
+  ],
+  "verificationCommands": ["python", "python3", "bash", "pwsh", "powershell"],
+  "tools": [
+    {
+      "name": "Git",
+      "command": ["git", "--version"],
+      "minimum": "2.28.0",
+      "install": "https://git-scm.com/downloads"
+    },
+    {
+      "name": "Python",
+      "command": ["python", "--version"],
+      "minimum": "3.9",
+      "install": "https://www.python.org/downloads/"
+    },
+    {
+      "name": "PowerShell 7",
+      "command": ["pwsh", "--version"],
+      "minimum": "7.0",
+      "platforms": ["win32"],
+      "install": "winget install Microsoft.PowerShell"
+    },
+    {
+      "name": "Copilot CLI",
+      "command": ["copilot", "--version"],
+      "required": false,
+      "install": "https://docs.github.com/copilot/how-tos/copilot-cli"
+    },
+    {
+      "name": "OpenCode",
+      "command": ["opencode", "--version"],
+      "required": false,
+      "install": "https://opencode.ai/docs/"
+    },
+    {
+      "name": "Hermes",
+      "command": ["hermes", "--version"],
+      "required": false,
+      "install": "https://github.com/NousResearch/hermes-agent"
+    }
+  ]
+}

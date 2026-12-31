@@ -22,13 +22,18 @@ if (-not (Test-Path -Path $checkScript -PathType Leaf)) {
   exit 1
 }
 
-$excluded = @(".git", ".forlocal", ".agentic", "__pycache__")
+$excluded = @(".git", ".forlocal", ".agentic", "__pycache__", "node_modules", ".venv", ".next")
 
 function Copy-Tree([string]$Source, [string]$Destination) {
   New-Item -ItemType Directory -Path $Destination -Force | Out-Null
   Get-ChildItem -Path $Source -Force |
     Where-Object { $excluded -notcontains $_.Name } |
-    ForEach-Object { Copy-Item -Path $_.FullName -Destination $Destination -Recurse -Force }
+    ForEach-Object {
+      $copy = Join-Path $Destination $_.Name
+      # Recursing here, not in Copy-Item, so excluded folders are skipped at every depth.
+      if ($_.PSIsContainer) { Copy-Tree -Source $_.FullName -Destination $copy }
+      else { Copy-Item -LiteralPath $_.FullName -Destination $copy -Force }
+    }
 }
 
 function Set-Text([string]$Path, [string]$Text) {
@@ -45,6 +50,8 @@ function Invoke-AppMutation([string]$Tree) {
   $src = Join-Path $Tree "app/src"
   New-Item -ItemType Directory -Path $src -Force | Out-Null
   Set-Text (Join-Path $src "probe.js") "export const probe = 1;`n"
+  # Written here because a real project has already replaced the placeholder.
+  Set-Text (Join-Path $Tree "app/README.md") "<the command that runs this project's tests>`n"
   return "placeholder verification command"
 }
 
@@ -59,9 +66,8 @@ function Invoke-PrdMutation([string]$Tree) {
   $inputs = Join-Path $Tree "docs/inputs"
   New-Item -ItemType Directory -Path $inputs -Force | Out-Null
   Set-Text (Join-Path $inputs "probe-intake.md") "# probe`n"
-  $prdPath = Join-Path $Tree "docs/prd.md"
-  $prdText = [System.IO.File]::ReadAllText($prdPath)
-  Set-Text $prdPath ([regex]::Replace($prdText, "(?m)^\|\s*Source\s*\|.*$", "| Source | ``docs/inputs/probe-intake.md`` |", 1))
+  # Written whole because a real project has already filled in its PRD.
+  Set-Text (Join-Path $Tree "docs/prd.md") "| Source | ``docs/inputs/probe-intake.md`` |`n`n<unfilled>`n"
   return "names a concrete source"
 }
 

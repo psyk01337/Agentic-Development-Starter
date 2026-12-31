@@ -1,0 +1,90 @@
+{
+  "description": "Web app with Next.js in front and FastAPI behind.",
+  "stack": ["Next.js", "TypeScript", "shadcn/ui", "FastAPI", "SQLAlchemy", "Playwright"],
+  "modules": [
+    "overlay-js-ui",
+    "overlay-react-ui",
+    "overlay-nextjs",
+    "overlay-frontend-vitest-rtl",
+    "overlay-frontend-e2e",
+    "overlay-python-sql-backend",
+    "overlay-fastapi"
+  ],
+  "defaultDatabase": "sqlite",
+  "databases": {
+    "sqlite": {
+      "label": "SQLite",
+      "modules": ["overlay-sqlite"],
+      "gitignore": ["", "# SQLite", "*.db", "*.db-shm", "*.db-wal", "*.sqlite3"]
+    },
+    "postgres": {
+      "label": "PostgreSQL",
+      "modules": ["overlay-postgresql"],
+      "tools": [
+        {
+          "name": "Docker",
+          "command": ["docker", "version", "--format", "{{.Server.Version}}"],
+          "brokenHint": "installed, but not running; start Docker Desktop",
+          "install": "https://www.docker.com/products/docker-desktop/"
+        }
+      ]
+    },
+    "mariadb": {
+      "label": "MariaDB",
+      "modules": ["overlay-mariadb"],
+      "tools": [
+        {
+          "name": "Docker",
+          "command": ["docker", "version", "--format", "{{.Server.Version}}"],
+          "brokenHint": "installed, but not running; start Docker Desktop",
+          "install": "https://www.docker.com/products/docker-desktop/"
+        }
+      ]
+    }
+  },
+  "gitignore": [
+    "",
+    "# Web build and test output",
+    "node_modules/",
+    ".next/",
+    "*.tsbuildinfo",
+    ".venv/",
+    ".pytest_cache/",
+    ".ruff_cache/",
+    "test-results/",
+    "playwright-report/"
+  ],
+  "verificationCommands": ["node", "npm", "npx", "pnpm", "uv", "pytest", "ruff"],
+  "tools": [
+    {
+      "name": "Python",
+      "command": ["python", "--version"],
+      "minimum": "3.11",
+      "install": "https://www.python.org/downloads/"
+    },
+    {
+      "name": "uv",
+      "command": ["uv", "--version"],
+      "install": "https://docs.astral.sh/uv/getting-started/installation/"
+    },
+    {
+      "name": "Node.js",
+      "command": ["node", "--version"],
+      "minimum": "24.0.0",
+      "install": "https://nodejs.org/en/download"
+    },
+    {
+      "name": "pnpm",
+      "command": ["pnpm", "--version"],
+      "minimum": "12.0.0",
+      "brokenHint": "found, but it prints no version; npm probably blocked its install script",
+      "install": "npm install -g --allow-scripts=pnpm pnpm"
+    },
+    {
+      "name": "Playwright Chromium",
+      "check": "playwright-chromium",
+      "required": false,
+      "install": "pnpm exec playwright install chromium (inside the project, once Playwright is added)"
+    }
+  ]
+}

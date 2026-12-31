@@ -37,19 +37,24 @@ This repository is where those things live:
 
 ## Quick start
 
+For a web app, get the starter once, then create projects from it:
+
 ```bash
-git clone https://github.com/psyk01337/Agentic-Development-Starter.git my-app
-cd my-app
-rm -rf .git && git init -b main
+git clone https://github.com/psyk01337/Agentic-Development-Starter.git
+cd Agentic-Development-Starter
+python install.py doctor --profile web
+python install.py new --profile web --database sqlite --into ../my-app
 ```
 
-Then open it in VS Code and, in agent mode:
+`doctor` lists the tools you have and the ones you are missing. `new` copies only the files a web project needs and never overwrites anything. For any other stack, follow [Path A in QUICKSTART.md](QUICKSTART.md#path-a--new-app-any-stack).
+
+Then open the new project in VS Code and, in agent mode:
 
 ```text
 Use route-project-inputs. I dropped my planning documents in docs/inputs/.
 ```
 
-No documents yet? Run `initialize-new-project` with your stack, or go straight to `build-feature` for the first slice. Then [remove the stacks you do not use](QUICKSTART.md#4-remove-the-stacks-you-do-not-use), because every stack loads in a fresh clone. The full walkthrough is in [QUICKSTART.md](QUICKSTART.md).
+No documents yet? Run `initialize-new-project` with your stack, or go straight to `build-feature` for the first slice. The full walkthrough is in [QUICKSTART.md](QUICKSTART.md).
 
 Validating the governance layer takes one command:
 
@@ -74,9 +79,9 @@ pwsh -NoProfile -File .github/scripts/check-starter-workflow.ps1
 | **Evals** | 13 | Golden tasks with checklists, so "did the agent behave" is gradable rather than felt |
 | **Guardrails** | 13 checks | Manifest, skills, agents, prompts, hooks, MCP posture, markdown, evals, engine, driver — in Bash **and** PowerShell |
 
-Every asset is registered in [`.github/starter-modules.json`](.github/starter-modules.json) — 40 modules across core, optional, and overlay. A validator fails if an asset exists without being registered.
+Every asset is registered in [`.github/starter-modules.json`](.github/starter-modules.json) — 41 modules across core, optional, and overlay. A validator fails if an asset exists without being registered.
 
-The manifest marks stack overlays `defaultEnabled: false`, but that only records intent. The files are in folders the harness reads, so **they load until you delete them**. MCP servers are the exception: those really are off.
+The manifest marks stack overlays `defaultEnabled: false`, but that only records intent. The files are in folders the harness reads, so **in a plain clone they load until you delete them**. Projects made with `install.py` only receive the ones they use. MCP servers are the exception: those really are off.
 
 ---
 
@@ -194,6 +199,8 @@ python .github/scripts/agentic_engine.py selftest
 ## Where things live
 
 ```text
+install.py                 creates a project for one app type
+profiles/                  what each app type needs
 AGENTS.md                  cross-agent entry point
 .agents/skills/            playbooks, in the folder most AI tools share
 .github/
@@ -204,7 +211,7 @@ AGENTS.md                  cross-agent entry point
   agents/                  specialist definitions
   hooks/                   command guardrails
   scripts/                 validation, in Bash and PowerShell
-  starter-modules.json     every asset, by module (40 modules)
+  starter-modules.json     every asset, by module (41 modules)
 docs/
   adr/                     durable decisions with tradeoffs
   runbooks/                operational guidance
@@ -224,7 +231,7 @@ LICENSE                    MIT
 | --- | --- | --- | --- | --- |
 | **GitHub Copilot in VS Code** | Yes | Yes | Yes | Yes |
 | **OpenCode** | Yes | With config, always on rather than by path | Yes | No, use its own permissions |
-| **Hermes** | Yes | No | After `hermes skills trust`, per its docs | No |
+| **Hermes** | Yes | No | After `hermes skills trust` | No |
 
 Run `python .github/scripts/show_visible_skills.py` to see what the tools on your machine can find. OpenCode setup is in [QUICKSTART.md](QUICKSTART.md#using-opencode). Other agents are compared in the [tool surface matrix](docs/runbooks/tool-surface-matrix.md).
 
@@ -317,7 +324,7 @@ Also include a `## Handoff Memory Contract` section. An agent that skips the all
 In order. The reasons are in [repo-analysis.md](docs/repo-analysis.md).
 
 1. **Every agent sees the kit.** Skills are shared now; stack rules still load by file type only in Copilot.
-2. **Profiles and an installer.** Choose an app type and get only its files. Web applications come first, then Rust.
+2. **More profiles for the installer.** Web works now. A sample web app comes next, then Rust.
 3. **One entry point.** A single `start` skill picks the right playbook and says how the result will be proven.
 4. **More app types.** Browser games, mobile, native games, and assembly.
 5. **Measured benefit.** Run the evals with a real model, with the kit and without it.

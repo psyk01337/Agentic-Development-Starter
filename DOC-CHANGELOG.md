@@ -24,6 +24,17 @@ Use this log for changes to documentation assets such as Markdown, text files, A
 
 ## Entries
 
+### 2026-12-31 - Document the installer
+
+- Area: README, quickstart, troubleshooting
+- Change type: docs, onboarding
+- Summary: the installer is now the first path for a new web app, and the clone path is for other stacks. Adds installer problems to TROUBLESHOOTING, records that Hermes 1.1.2 was tested, and recommends starting on SQLite.
+- Reason: new web projects no longer need the manual steps for removing unused stacks.
+- Affected files: README.md, QUICKSTART.md, TROUBLESHOOTING.md, DOC-CHANGELOG.md
+- Related code: CHANGELOG.md entry "2026-12-31 - Add a project installer and make the checks work in real projects"
+- Review status: pending-review
+- Discrepancies or follow-up: None
+
 ### 2026-12-30 - Document the shared skills folder and make AGENTS.md stand alone
 
 - Area: AGENTS.md, README, quickstart, troubleshooting, initialization prompt, runbooks

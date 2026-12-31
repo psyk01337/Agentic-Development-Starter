@@ -72,6 +72,24 @@ pwsh -NoProfile -File .github/scripts/check-starter-workflow.ps1
 
 **Solution**: In the starter itself, correct the number. In your own project, replace the README and set `"maintainerAssetScan": false` in `.github/starter-modules.json`.
 
+## Installer Issues
+
+### A tool is MISSING although you installed it
+
+Close the terminal and open a new one, then run `doctor` again. In VS Code, close every window first: its terminals keep the settings from when it started.
+
+### pnpm is found but prints no version
+
+npm blocks install scripts by default, which leaves pnpm half installed. Allow the script for this one package:
+
+```bash
+npm install -g --allow-scripts=pnpm pnpm
+```
+
+### "is not empty and was not created by this installer"
+
+`install.py new` only writes to an empty folder or one it created. For existing code, follow `docs/runbooks/adopting-existing-github.md`.
+
 ## Workflow Issues
 ### GitHub Actions not running
 

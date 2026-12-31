@@ -2,9 +2,10 @@
 
 Get from a clean checkout to your first application feature in about 10 minutes.
 
-This starter is a workflow layer, not an application template. Use it one of two ways:
+This starter is a workflow layer, not an application template. Use it one of three ways:
 
-- **New app:** clone the starter as your project root and add code under `app/`.
+- **New web app:** run the installer. This is the shortest path.
+- **New app on another stack:** clone the starter as your project root and add code under `app/`.
 - **Existing app:** copy the workflow assets into the existing repository.
 
 ## Prerequisites
@@ -12,9 +13,41 @@ This starter is a workflow layer, not an application template. Use it one of two
 - Git
 - VS Code with GitHub Copilot agent mode, or [OpenCode](#using-opencode)
 - Bash (Linux/macOS/WSL) or PowerShell 7, `pwsh` (Windows)
-- Python 3.9 or newer for the optional agentic engine
+- Python 3.9 or newer for the installer, the checks, and the agentic engine; the web stack needs 3.11
 
-## Path A — New App (Recommended)
+## New Web App
+
+1. Get the starter. Keep this copy; you can create any number of projects from it.
+
+   ```bash
+   git clone https://github.com/psyk01337/Agentic-Development-Starter.git
+   cd Agentic-Development-Starter
+   ```
+
+2. See which tools you have and which are missing. This installs nothing.
+
+   ```bash
+   python install.py doctor --profile web
+   ```
+
+3. Create the project. `--database` is `sqlite`, `postgres`, or `mariadb`.
+
+   ```bash
+   python install.py new --profile web --database sqlite --into ../my-app
+   ```
+
+4. Open `my-app` in your editor and follow its `README.md`. Its first feature starts at [step 6 below](#6-build-the-first-vertical-slice).
+
+What to expect:
+
+- The project gets rules for its own stack only, so you can skip steps 1 to 5 of Path A.
+- Nothing is ever overwritten. Running `new` again adds missing files and keeps your edits.
+- It refuses a folder that already holds other work. Use [Path B](#path-b--existing-app) for that.
+- It sets up rules, skills, and checks. It does not generate application code yet.
+
+`python install.py list` shows the app types available. Each one is a small file in `profiles/`.
+
+## Path A — New App, Any Stack
 
 ### 1. Clone the starter as your project
 
@@ -160,7 +193,7 @@ Use this when you have no reason to pick something else. The starter does not in
 | Server data and forms | TanStack Query 5, Zod 4 | Caching, and checking input at the edges |
 | API | FastAPI, Pydantic 2, Python 3.14 | Produces an OpenAPI description of the API |
 | Database access | SQLAlchemy 2.1, Alembic | One codebase can target PostgreSQL or MariaDB |
-| Database | PostgreSQL 18, **or** MariaDB 12.3 LTS | Choose one per project and delete the other's rules |
+| Database | SQLite to start; PostgreSQL 18 **or** MariaDB 12.3 LTS for production | SQLite needs no server. Rerun the tests on the production database before launch, because passing on SQLite does not prove the others work |
 | Browser tests | Playwright, `@axe-core/playwright` | Proves the user journey and finds accessibility problems |
 | Unit tests | Vitest 5, pytest 9 | |
 | Tooling | Node.js 24 or 26 LTS, pnpm, uv, Ruff | uv and Ruff replace several older Python tools |
@@ -171,17 +204,11 @@ Three rules keep it simple:
 - **Generate the TypeScript client** from FastAPI's OpenAPI description, so the two sides cannot drift apart. [FastAPI documents how](https://fastapi.tiangolo.com/advanced/generate-clients/).
 - **Lay it out** as `app/frontend/`, `app/backend/`, and `app/e2e/`.
 
-Example for step 3:
-
-```text
-Use initialize-new-project. My project is <name> — <description>.
-Tech stack: Next.js + TypeScript + shadcn/ui, FastAPI + SQLAlchemy, PostgreSQL, Playwright.
-Goals: <goal 1>, <goal 2>, <goal 3>.
-```
+The installer's `web` profile sets up the rules for this stack.
 
 ## Using OpenCode
 
-OpenCode finds `AGENTS.md` and the skills in `.agents/skills` by itself. It does not read `.github/instructions`, so list the rules you want in `opencode.jsonc` in the project root:
+Projects made with `install.py` already have this file. Otherwise: OpenCode finds `AGENTS.md` and the skills in `.agents/skills` by itself. It does not read `.github/instructions`, so list the rules you want in `opencode.jsonc` in the project root:
 
 ```jsonc
 {
@@ -200,13 +227,13 @@ Run `python .github/scripts/show_visible_skills.py` to confirm that the skills a
 
 ## Using Hermes
 
-Hermes reads `AGENTS.md`. Its documentation says it also reads `.agents/skills`, but only after you approve the project once. Read the skills first, then run this in the project root:
+Hermes reads `AGENTS.md`. It also reads `.agents/skills`, but only after you approve the project once. Read the skills first, then run this in the project root:
 
 ```bash
 hermes skills trust
 ```
 
-This has not been tested with this starter yet.
+Then `hermes skills list` shows them with the source `project`. Checked with Hermes 1.1.2.
 
 ## Path B — Existing App
 1. Read `docs/runbooks/adopting-existing-github.md`.
