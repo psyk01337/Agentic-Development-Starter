@@ -14,6 +14,14 @@ function Add-CheckError([string]$Message) {
   $script:errors.Add($Message)
 }
 
+# Evals are optional. A project that never installed them has nothing to check,
+# and says so rather than reporting a pass.
+$manifestText = Get-Content -Path (Join-Path $RepoRoot ".github/starter-modules.json") -Raw
+if (-not (Test-Path (Join-Path $RepoRoot "evals")) -and -not $manifestText.Contains('"evals/README.md"')) {
+  Write-Host "Eval harness is not installed in this project; skipped."
+  exit 0
+}
+
 $requiredFiles = @(
   "evals/README.md",
   "evals/tasks/simple-bugfix.md",

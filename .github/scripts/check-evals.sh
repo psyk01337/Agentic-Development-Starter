@@ -11,6 +11,13 @@ report_error() {
   FAILED=1
 }
 
+# Evals are optional. A project that never installed them has nothing to check,
+# and says so rather than reporting a pass.
+if [[ ! -d "${REPO_ROOT}/evals" ]] && ! grep -Fq '"evals/README.md"' "${REPO_ROOT}/.github/starter-modules.json"; then
+  echo "Eval harness is not installed in this project; skipped."
+  exit 0
+fi
+
 required_files=(
   "evals/README.md"
   "evals/tasks/simple-bugfix.md"

@@ -1,0 +1,37 @@
+name: Installer
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    name: Create a web project (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run installer tests
+        run: python -m unittest -v tests.test_install
+
+      - name: Create a project
+        run: python install.py new --profile web --into ../new-web-app
+
+      - name: Run the full check inside it (Bash)
+        if: runner.os == 'Linux'
+        run: bash ../new-web-app/.github/scripts/check-starter-workflow.sh
+
+      - name: Run the full check inside it (PowerShell)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ../new-web-app/.github/scripts/check-starter-workflow.ps1

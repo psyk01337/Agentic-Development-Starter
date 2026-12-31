@@ -1350,7 +1350,9 @@ def cmd_archive(args: argparse.Namespace) -> int:
     # Re-archiving the same run replaces its record. Report that rather than
     # discarding the previous evidence silently.
     overwritten = out_path.exists()
-    out_path.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+    # Path.write_text takes no newline argument before Python 3.10.
+    with out_path.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write("\n".join(lines))
     emit(
         {
             "runId": state["runId"],

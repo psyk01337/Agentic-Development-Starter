@@ -22,13 +22,16 @@ $gitignore = Join-Path $RepoRoot ".gitignore"
 if (-not (Test-Path $engine)) { Add-CheckError("Missing engine: .github/scripts/agentic_engine.py") }
 if (-not (Test-Path $example)) { Add-CheckError("Missing example task: .github/examples/agentic-engine/simple-feature-task.json") }
 
+$starterMode = (Get-Content -Path (Join-Path $RepoRoot ".github/starter-modules.json") -Raw | ConvertFrom-Json).maintainerAssetScan -eq $true
+
 if (Test-Path $policy) {
   $data = Get-Content -Path $policy -Raw | ConvertFrom-Json
 
   # This repository is a stack-agnostic boilerplate, so the shipped allowlist must not
   # quietly admit only one ecosystem. Each name below stands for a family a project could
   # legitimately choose; dropping one blocks that whole family from ever reaching VERIFIED,
-  # and nothing else would notice.
+  # and nothing else would notice. A project that chose its stack is told to trim the list, so
+  # the family rule applies to the starter only.
   $verification = @($data.verificationCommands)
   $families = [ordered]@{
     node   = "JavaScript/TypeScript"
@@ -42,7 +45,7 @@ if (Test-Path $policy) {
   }
   if ($verification.Count -eq 0) {
     Add-CheckError("orchestration-policy.json must declare a non-empty verificationCommands list")
-  } else {
+  } elseif ($starterMode) {
     $allowedNames = @($verification | ForEach-Object { ([string]$_).Trim().ToLowerInvariant() })
     foreach ($name in $families.Keys) {
       if ($allowedNames -notcontains $name) {
@@ -89,8 +92,8 @@ if ((Test-Path $gitignore) -and -not ((Get-Content -Path $gitignore -Raw) -match
 #
 # The fixture copies the tree, trims the allowlist, and requires the failure. AGENTIC_ENGINE_FIXTURE
 # stops the copied check from running its own copy of this block, which would otherwise recurse
-# until the disk filled.
-if ($env:AGENTIC_ENGINE_FIXTURE -ne "1") {
+# until the disk filled. A project has no family rule, so there is nothing to test there.
+if ($starterMode -and $env:AGENTIC_ENGINE_FIXTURE -ne "1") {
   $fixtureRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("engine-fixture-" + [guid]::NewGuid().ToString("N"))
   $fixtureTree = Join-Path $fixtureRoot "repo"
   New-Item -ItemType Directory -Path $fixtureRoot -Force | Out-Null

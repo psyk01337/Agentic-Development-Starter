@@ -29,7 +29,11 @@ errors = []
 # This repository is a stack-agnostic boilerplate, so the shipped allowlist must not
 # quietly admit only one ecosystem. Each name below stands for a family a project could
 # legitimately choose; dropping one blocks that whole family from ever reaching VERIFIED,
-# and nothing else would notice.
+# and nothing else would notice. A project that chose its stack is told to trim the list, so
+# the family rule applies to the starter only.
+starter_mode = json.loads(
+    (root / ".github/starter-modules.json").read_text(encoding="utf-8")
+).get("maintainerAssetScan") is True
 verification = policy.get("verificationCommands")
 families = {
     "node": "JavaScript/TypeScript",
@@ -43,7 +47,7 @@ families = {
 }
 if not isinstance(verification, list) or not verification:
     errors.append("orchestration-policy.json must declare a non-empty verificationCommands list")
-else:
+elif starter_mode:
     allowed_names = {str(item).strip().lower() for item in verification}
     for name, family in families.items():
         if name not in allowed_names:
@@ -115,8 +119,8 @@ fi
 #
 # The fixture copies the tree, trims the allowlist, and requires the failure. AGENTIC_ENGINE_FIXTURE
 # stops the copied check from running its own copy of this block, which would otherwise recurse
-# until the disk filled.
-if [[ "${AGENTIC_ENGINE_FIXTURE:-}" != "1" ]]; then
+# until the disk filled. A project has no family rule, so there is nothing to test there.
+if [[ "${AGENTIC_ENGINE_FIXTURE:-}" != "1" ]] && grep -Eq '"maintainerAssetScan": *true' "${REPO_ROOT}/.github/starter-modules.json"; then
   fixture_root="$(mktemp -d)"
   fixture_tree="${fixture_root}/repo"
   if AGENTIC_ENGINE_FIXTURE=1 python3 - "${REPO_ROOT}" "${fixture_tree}" <<'PY'

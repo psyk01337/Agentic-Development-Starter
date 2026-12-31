@@ -1,5 +1,5 @@
 {
-  "version": "3.0.0",
+  "version": "3.1.0",
   "maintainerAssetScan": true,
   "description": "Composable module manifest for this agentic development starter.",
   "modules": [
@@ -169,6 +169,19 @@
         ".agents/skills/dependency-upgrade/SKILL.md",
         ".agents/skills/refactor-safely/SKILL.md",
         ".agents/skills/threat-modeling/SKILL.md"
+      ]
+    },
+    {
+      "id": "starter-installer",
+      "kind": "optional",
+      "defaultEnabled": false,
+      "when": "The starter itself; projects created by the installer do not receive it",
+      "files": [
+        "install.py",
+        "profiles/base.json",
+        "profiles/web.json",
+        "tests/test_install.py",
+        ".github/workflows/installer.yml"
       ]
     },
     {
