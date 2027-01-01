@@ -24,6 +24,17 @@ Use this log for changes to documentation assets such as Markdown, text files, A
 
 ## Entries
 
+### 2027-01-01 - Note what the web environment puts on the path
+
+- Area: docs/runbooks/factory-delegation.md, QUICKSTART.md, TROUBLESHOOTING.md
+- Change type: docs
+- Summary: the contract table says the `web` environment puts `python`, `uv`, `node`, and `pnpm` on the path, so a command such as `python app/check.py` runs there unchanged; QUICKSTART says a delegated task may change the API because the contract's `generate` command writes the types; TROUBLESHOOTING explains what to do when a run stops with `python: command not found`.
+- Reason: the first real delegated task on `household-manager` stopped at the generator step with `python: command not found`, because the web image installed Python through uv and nothing linked it onto the path. The factory image now does; a project's contract should not have to say `uv run --no-project python`.
+- Affected files: docs/runbooks/factory-delegation.md, QUICKSTART.md, TROUBLESHOOTING.md, DOC-CHANGELOG.md
+- Related code: None in this repository. The fix is `environments/web/Dockerfile` in the private factory repository
+- Review status: pending-review
+- Discrepancies or follow-up: a factory checkout older than that fix needs the Dockerfile updated; the workaround is `uv run --no-project python app/check.py` in the contract
+
 ### 2027-01-01 - Describe the generator fields in the factory runbook
 
 - Area: docs/runbooks/factory-delegation.md

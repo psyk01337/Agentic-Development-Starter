@@ -444,6 +444,10 @@ A run starts from a committed starting point, so nothing is lost or mixed with y
 
 The contract's `acceptanceRoot` and the task's `spec` decide where the test file belongs inside the task folder, for example `acceptance/app/frontend/e2e/acceptance-hint.spec.ts`. Create the file there, or re-run `python factory.py task` to write the stub again.
 
+### A run stops with "python: command not found"
+
+The `web` environment installs its own Python through uv, which keeps it under `/opt/python` and does not put `python` on the path, so a task whose commands say `python app/check.py` cannot start. The factory's `environments/web/Dockerfile` now links that interpreter to `/usr/local/bin/python`; a factory checkout older than that fix needs the file updated. As a workaround the contract's commands can say `uv run --no-project python app/check.py` instead.
+
 ## Document Ingestion Issues
 
 ### A source file cannot be read

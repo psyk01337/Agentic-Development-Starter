@@ -8,7 +8,7 @@ The factory is a separate, private repository. It gives one bounded task to an A
 
 | Field | Meaning |
 | --- | --- |
-| `environment` | The folder in the factory's `environments/` that installs the project's packages in a container. `web` installs `app/backend` with `uv` and `app/frontend` with `pnpm` from the lockfiles of the starting commit |
+| `environment` | The folder in the factory's `environments/` that installs the project's packages in a container. `web` installs `app/backend` with `uv` and `app/frontend` with `pnpm` from the lockfiles of the starting commit, and puts `python`, `uv`, `node`, and `pnpm` on the path, so a command such as `python app/check.py` runs there unchanged |
 | `check` | The command that proves the whole project, run after the acceptance tests pass. It is `python app/check.py`, the same command the rest of the starter tells you to run |
 | `acceptance` | The command that runs one acceptance test file, with `{spec}` where the file name goes. It writes a JUnit result to `/tmp/out/results.xml` |
 | `acceptanceRoot` | The project folder a task's `spec` belongs in, here the browser tests |
