@@ -24,6 +24,17 @@ Use this log for changes to documentation assets such as Markdown, text files, A
 
 ## Entries
 
+### 2027-01-01 - Say what other stack environments would take
+
+- Area: docs/runbooks/factory-delegation.md
+- Change type: docs, runbook
+- Summary: the "what it cannot do yet" list now sketches what a second environment needs per stack: Rust and other compiled stacks (toolchain, `python` on the path, `cargo nextest` for JUnit), Godot (pinned headless binary, GUT for JUnit, a virtual display when rendering), and mobile (component tests in a `web`-like image, emulator tests on Linux only, nothing for iOS without macOS). It also states plainly that an acceptance command must write JUnit, because that is the only test evidence the factory reads.
+- Reason: the owner deferred a Rust environment and asked which app types the factory could cover next
+- Affected files: docs/runbooks/factory-delegation.md, DOC-CHANGELOG.md
+- Related code: None
+- Review status: pending-review
+- Discrepancies or follow-up: none of these environments exists; `web` is the only one
+
 ### 2027-01-01 - Say to name every generated file
 
 - Area: docs/runbooks/factory-delegation.md
