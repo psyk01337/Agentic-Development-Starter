@@ -270,6 +270,7 @@ Every project cloned from the starter carries `.github/factory.json`: the contra
 1. `python factory.py doctor <project path>` says whether the project can take a task, and what would block one.
 2. `python factory.py task <project path> <name> --file <path>` writes `tasks/<project>-<name>/task.json` and an acceptance test stub that fails until you write the real test. The task may change the API: the contract's `generate` command writes `openapi.json` and the front-end types, because the worker cannot run commands itself.
 3. Write the goal and the test, `python factory.py prove tasks/<folder>`, then `python factory.py run tasks/<folder>`.
+4. Read `runs/<run-id>/report.md` and the diff. Approving is a person's step and needs a terminal: `python factory.py approve <run-id>` asks you to type `yes`, and `python factory.py status <run-id>` says whether that approval still holds. Then merge the branch the run names with `git -C <project> merge <branch>`. An agent cannot approve: `approve` refuses anything without a terminal.
 
 The factory keeps its own rules, approval step, and limits. [factory-delegation.md](docs/runbooks/factory-delegation.md) covers the contract and each step.
 

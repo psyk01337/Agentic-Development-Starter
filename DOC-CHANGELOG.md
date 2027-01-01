@@ -24,6 +24,17 @@ Use this log for changes to documentation assets such as Markdown, text files, A
 
 ## Entries
 
+### 2027-01-01 - Finish the delegation steps in QUICKSTART
+
+- Area: QUICKSTART.md
+- Change type: docs
+- Summary: the delegation section gains a fourth step: read the report and the diff, `python factory.py approve <run-id>` from a terminal (it asks for a typed `yes`), check `status`, then merge the branch the run names. It says plainly that an agent cannot approve.
+- Reason: the section stopped at `run`, so a reader never learned how approved work reaches the project
+- Affected files: QUICKSTART.md, DOC-CHANGELOG.md
+- Related code: None
+- Review status: pending-review
+- Discrepancies or follow-up: none
+
 ### 2027-01-01 - Say what other stack environments would take
 
 - Area: docs/runbooks/factory-delegation.md
