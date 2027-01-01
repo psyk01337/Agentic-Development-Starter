@@ -72,14 +72,14 @@ pwsh -NoProfile -File .github/scripts/check-starter-workflow.ps1
 
 | Layer | Count | What it is |
 | --- | --- | --- |
-| **Instructions** | 33 | Rules loaded by path scope. Three load on every request; the rest only when a matching file is open |
+| **Instructions** | 34 | Rules loaded by path scope. Three load on every request; the rest only when a matching file is open |
 | **Skills** | 34 | Bounded playbooks — review, threat modeling, migrations, dependency upgrades, refactoring, domain debugging |
 | **Agents** | 12 | Specialist roles with declared tool access, escalation rules, and a handoff contract |
 | **Prompts** | 23 | One-off workflows: feature delivery, docs ingestion, bug fixing, release notes, CI triage |
 | **Evals** | 13 | Golden tasks with checklists, so "did the agent behave" is gradable rather than felt |
 | **Guardrails** | 13 checks | Manifest, skills, agents, prompts, hooks, MCP posture, markdown, evals, engine, driver — in Bash **and** PowerShell |
 
-Every asset is registered in [`.github/starter-modules.json`](.github/starter-modules.json) — 41 modules across core, optional, and overlay. A validator fails if an asset exists without being registered.
+Every asset is registered in [`.github/starter-modules.json`](.github/starter-modules.json) — 42 modules across core, optional, and overlay. A validator fails if an asset exists without being registered.
 
 The manifest marks stack overlays `defaultEnabled: false`, but that only records intent. The files are in folders the harness reads, so **in a plain clone they load until you delete them**. Projects made with `install.py` only receive the ones they use. MCP servers are the exception: those really are off.
 
@@ -200,8 +200,8 @@ python .github/scripts/agentic_engine.py selftest
 
 ```text
 install.py                 creates a project for one app type
-profiles/                  what each app type needs
-samples/                   small working apps for `install.py new --sample`
+profiles/                  what each app type needs (web, rust)
+samples/                   small working apps for `install.py new --sample` (web, rust)
 AGENTS.md                  cross-agent entry point
 .agents/skills/            playbooks, in the folder most AI tools share
 .github/
@@ -213,7 +213,7 @@ AGENTS.md                  cross-agent entry point
   hooks/                   command guardrails
   scripts/                 validation, in Bash and PowerShell
   factory.json             what the factory reads to run one task in your project
-  starter-modules.json     every asset, by module (41 modules)
+  starter-modules.json     every asset, by module (42 modules)
 docs/
   adr/                     durable decisions with tradeoffs
   runbooks/                operational guidance
@@ -328,7 +328,7 @@ Also include a `## Handoff Memory Contract` section. An agent that skips the all
 In order. The reasons are in [repo-analysis.md](docs/repo-analysis.md).
 
 1. **Every agent sees the kit.** Skills are shared now; stack rules still load by file type only in Copilot.
-2. **More profiles for the installer.** Web works now, with a tested sample app. Rust comes next.
+2. **More profiles for the installer.** Web and Rust work now, each with a tested sample app. A factory environment for Rust comes next, then the remaining app types.
 3. **One entry point.** A single `start` skill picks the right playbook and says how the result will be proven.
 4. **More app types.** Browser games, mobile, native games, and assembly.
 5. **Measured benefit.** Run the evals with a real model, with the kit and without it.

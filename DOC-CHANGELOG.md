@@ -24,6 +24,17 @@ Use this log for changes to documentation assets such as Markdown, text files, A
 
 ## Entries
 
+### 2027-01-01 - Document the Rust profile and sample
+
+- Area: README.md, QUICKSTART.md
+- Change type: docs
+- Summary: the README folder tree names the two profiles and their samples, the roadmap says Rust works with a tested sample and that the factory environment for it comes next, and the instructions count moves from 33 to 34 for the new overlay. QUICKSTART names both app types, the Rust check command, and that a Rust project ships without a factory contract.
+- Reason: `install.py new --profile rust` works now
+- Affected files: README.md, QUICKSTART.md, DOC-CHANGELOG.md
+- Related code: CHANGELOG.md entry "2027-01-01 - Add a Rust profile to the installer"
+- Review status: pending-review
+- Discrepancies or follow-up: TROUBLESHOOTING has no Rust entry yet; the doctor's "MISSING Rust" message already points at rustup.rs
+
 ### 2027-01-01 - Note what the web environment puts on the path
 
 - Area: docs/runbooks/factory-delegation.md, QUICKSTART.md, TROUBLESHOOTING.md

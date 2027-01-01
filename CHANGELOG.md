@@ -24,6 +24,17 @@ Use this log for changes to source code, scripts, infrastructure-as-code, build 
 
 ## Entries
 
+### 2027-01-01 - Add a Rust profile to the installer
+
+- Area: installer, profiles, samples, manifest
+- Change type: feature, config, test
+- Summary: `install.py new --profile rust [--sample]` makes a Rust project: the new `overlay-rust` module (manifest `3.4.0` -> `3.5.0`) adds `.github/instructions/rust.instructions.md`, and `profiles/rust.json` names the tools the doctor checks (`rustc`, `cargo`, `rustfmt`, clippy), the verification commands, and `target/` in `.gitignore`. `samples/rust/app` holds a working cargo package with a library, a binary, two tests, a `Cargo.lock`, and `app/check.py` running `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, and `cargo test`. `install.py` now lets a profile exclude files: the Rust profile excludes `.github/factory.json`, because the factory has no Rust environment and a contract it cannot honour would be worse than none.
+- Reason: a Rust project should start the same way a web one does, with rules for its own stack and one command that proves it
+- Affected files: install.py, profiles/rust.json, samples/rust/app/*, .github/instructions/rust.instructions.md, .github/starter-modules.json, tests/test_install.py
+- Related docs: DOC-CHANGELOG.md entry "2027-01-01 - Document the Rust profile and sample"
+- Validation: `python -m unittest tests.test_install` 18 tests OK (one new: a Rust project takes only the core and Rust rules, carries no factory contract, has `target/` ignored, and its sample and verification commands are in place). The sample passed in `rust:1.90-bookworm` in Docker: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test` (2 tests), and `python app/check.py` ending `All checks passed.` `python install.py list` and `install.py doctor --profile rust` report the new profile; the doctor names Rust as missing on this machine, which has no Rust installed
+- Discrepancies or follow-up: Rust itself still has to be installed on the machine before the doctor reports it ready. No factory environment for Rust exists yet (`environments/rust`), and cargo writes no JUnit report by itself, so delegation needs `cargo nextest` or an equivalent reporter
+
 ### 2027-01-01 - Let the factory regenerate a project's generated files
 
 - Area: samples, starter governance, manifest

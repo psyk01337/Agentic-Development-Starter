@@ -49,7 +49,7 @@ What to expect:
 - The sample can only be added when the project is created.
 - A project does not update itself. To take over later fixes, see [Update a project](TROUBLESHOOTING.md#a-project-has-older-rules-than-the-starter).
 
-`python install.py list` shows the app types available. Each one is a small file in `profiles/`.
+`python install.py list` shows the app types available. Each one is a small file in `profiles/`. There are two today: `web` (Next.js and FastAPI) and `rust` (cargo, checked with `cargo fmt`, clippy, and `cargo test`; `python install.py new --profile rust --into <folder> --sample` starts from a small working Rust app). A Rust project ships without `.github/factory.json`, because the factory has no Rust environment yet.
 
 ## Path A — New App, Any Stack
 

@@ -1,0 +1,44 @@
+{
+  "description": "Rust project: cargo, formatting, lints, and tests.",
+  "stack": ["Rust"],
+  "modules": ["overlay-rust"],
+  "defaultDatabase": "cargo",
+  "samples": {"cargo": "samples/rust/app"},
+  "databases": {
+    "cargo": {
+      "label": "Cargo",
+      "modules": []
+    }
+  },
+  "excludeFiles": [".github/factory.json"],
+  "gitignore": [
+    "",
+    "# Rust build output",
+    "target/"
+  ],
+  "verificationCommands": ["cargo", "rustc", "rustfmt"],
+  "tools": [
+    {
+      "name": "Rust",
+      "command": ["rustc", "--version"],
+      "minimum": "1.85.0",
+      "install": "https://rustup.rs/"
+    },
+    {
+      "name": "Cargo",
+      "command": ["cargo", "--version"],
+      "minimum": "1.85.0",
+      "install": "https://rustup.rs/"
+    },
+    {
+      "name": "rustfmt",
+      "command": ["cargo", "fmt", "--version"],
+      "install": "rustup component add rustfmt"
+    },
+    {
+      "name": "Clippy",
+      "command": ["cargo", "clippy", "--version"],
+      "install": "rustup component add clippy"
+    }
+  ]
+}
