@@ -24,6 +24,17 @@ Use this log for changes to source code, scripts, infrastructure-as-code, build 
 
 ## Entries
 
+### 2027-01-01 - Let the factory regenerate a project's generated files
+
+- Area: samples, starter governance, manifest
+- Change type: feature, config
+- Summary: `samples/web/app/check.py` gains a `--generate` mode that writes only the files that come from the API and stops, and `.github/factory.json` names it in two new fields: `generate` (`python app/check.py --generate`) and `generated` (`app/frontend/openapi.json`, `app/frontend/src/lib/api/types.gen.ts`), in manifest `3.3.0` -> `3.4.0`. The factory runs that command in its container on the worker's code, adds the files it changed to the same commit, and then runs the acceptance tests and the checks. A task may no longer list a generated file in `allowedFiles`, because the runner writes those.
+- Reason: the worker cannot run commands, so any task that changed the API failed its checks on stale generated types. API-changing slices could not be delegated at all.
+- Affected files: samples/web/app/check.py, .github/factory.json, .github/starter-modules.json, docs/runbooks/factory-delegation.md
+- Related docs: DOC-CHANGELOG.md entry "2027-01-01 - Describe the generator fields in the factory runbook"
+- Validation: `pwsh -NoProfile -File .github/scripts/check-starter-workflow.ps1` passed. `python app/check.py --generate` in `D:\dev\household-manager` regenerated both files with no drift. The factory's own tests (52) cover the whole loop on a small project: a stale generated file fails the checks without the declaration, is remade from the worker's code with it, a generator the worker's code broke is reported to the repair attempt, and a task that tries to edit a generated file is refused
+- Discrepancies or follow-up: environments for stacks other than `web` are still missing. Projects made before this change copy the two files by hand
+
 ### 2026-12-31 - Ship the factory contract with every project
 
 - Area: starter governance, manifest
