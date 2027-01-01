@@ -1,5 +1,5 @@
 {
-  "version": "3.2.0",
+  "version": "3.3.0",
   "maintainerAssetScan": true,
   "description": "Composable module manifest for this agentic development starter.",
   "modules": [
@@ -64,6 +64,8 @@
         "docs/runbooks/INDEX.md",
         "docs/runbooks/mcp-servers.md",
         "docs/runbooks/module-manifest-versioning.md",
+        "docs/runbooks/factory-delegation.md",
+        ".github/factory.json",
         "docs/ARCHITECTURE.md",
         ".github/examples/README.md"
       ]

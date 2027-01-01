@@ -27,6 +27,7 @@ This index organizes all runbooks by use case to help you find the right guidanc
 - **[Supervisor Orchestration](supervisor-orchestration.md)** - Run supervised delegation to approved specialist agents
 - **[Engineering Team](engineering-team.md)** - Run a full SDLC task board with the supervisor and specialist squads
 - **[Agentic Engine](agentic-engine.md)** - Drive the deterministic implement-verify-repair loop with bounded retries
+- **[Factory Delegation](factory-delegation.md)** - Hand one bounded task to the factory, and the `.github/factory.json` contract it reads
 - **[Module Manifest Versioning](module-manifest-versioning.md)** - Version `.github/starter-modules.json` and choose starter versus adopting-repository mode
 - **[Autonomous Execution](autonomous-execution.md)** - Run the loop from a process, with engine-mediated tool permissions (optional overlay)
 - **[Repo Self-Improvement](self-improvement.md)** - Run one bounded, evidence-based improvement iteration on the starter
@@ -55,6 +56,7 @@ This index organizes all runbooks by use case to help you find the right guidanc
 | Run a full SDLC team | [Engineering Team](engineering-team.md) |
 | Let a process run the loop | [Autonomous Execution](autonomous-execution.md) |
 | Run a bounded repair loop | [Agentic Engine](agentic-engine.md) |
+| Delegate one task to the factory | [Factory Delegation](factory-delegation.md) |
 | Improve the starter autonomously | [Repo Self-Improvement](self-improvement.md) |
 | Compare agent platforms | [Tool Surface Matrix](tool-surface-matrix.md) |
 | Integrate Hermes | [Hermes Runtime](hermes-runtime.md) |

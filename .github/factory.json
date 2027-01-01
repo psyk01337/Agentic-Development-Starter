@@ -1,0 +1,6 @@
+{
+  "environment": "web",
+  "check": "python app/check.py",
+  "acceptance": "cd app/frontend && pnpm build && PLAYWRIGHT_JUNIT_OUTPUT_FILE=/tmp/out/results.xml pnpm exec playwright test e2e/{spec} --reporter=list,junit --output=/tmp/out/browser",
+  "acceptanceRoot": "app/frontend/e2e"
+}

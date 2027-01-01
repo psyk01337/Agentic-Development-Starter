@@ -263,6 +263,16 @@ Use Team Mode for application development: core instructions, agents, skills, pr
 6. Update `CHANGELOG.md` and `DOC-CHANGELOG.md`.
 7. `archive` the run so `docs/runs/<run-id>.md` exists, then commit it with the change as one small, reviewable commit.
 
+## Delegate One Bounded Task
+
+Every project cloned from the starter carries `.github/factory.json`: the contract the separate factory repository reads to install the project's packages in a container and run its checks. When a change fits one file and one test:
+
+1. `python factory.py doctor <project path>` says whether the project can take a task, and what would block one.
+2. `python factory.py task <project path> <name> --file <path>` writes `tasks/<project>-<name>/task.json` and an acceptance test stub that fails until you write the real test.
+3. Write the goal and the test, `python factory.py prove tasks/<folder>`, then `python factory.py run tasks/<folder>`.
+
+The factory keeps its own rules, approval step, and limits. [factory-delegation.md](docs/runbooks/factory-delegation.md) covers the contract and each step.
+
 ## Keep the Framework Frozen
 
 Do not keep improving the starter while you are building the application. Use `improve-repo.prompt.md` only when a real friction point appears; it runs one bounded iteration and stops at the approval boundary.

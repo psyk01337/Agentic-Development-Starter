@@ -424,6 +424,26 @@ pwsh -NoProfile -File .github/scripts/check-agentic-engine.ps1
 
 The check scripts print the failing test name and traceback.
 
+## Factory Delegation Issues
+
+`python factory.py doctor <project path>` reports every problem below before a task runs, and changes nothing.
+
+### "is missing; a project needs its factory contract"
+
+The project has no `.github/factory.json`. A project made from the starter has one; copy it from the starter or write it with `environment`, `check`, `acceptance`, and `acceptanceRoot`, as [factory-delegation.md](docs/runbooks/factory-delegation.md) describes.
+
+### "asks for environment '<name>', but environments/<name> does not exist"
+
+The factory only installs the packages of the stacks it has an environment for, and today that is `web`. Either point the contract at an existing environment or add `environments/<name>/Dockerfile` and `environment.json` to the factory, once per stack.
+
+### "has uncommitted changes; commit them first"
+
+A run starts from a committed starting point, so nothing is lost or mixed with your own edits. Commit or stash, then run the command again.
+
+### "the acceptance test must be at ..."
+
+The contract's `acceptanceRoot` and the task's `spec` decide where the test file belongs inside the task folder, for example `acceptance/app/frontend/e2e/acceptance-hint.spec.ts`. Create the file there, or re-run `python factory.py task` to write the stub again.
+
 ## Document Ingestion Issues
 
 ### A source file cannot be read
