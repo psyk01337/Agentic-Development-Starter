@@ -268,7 +268,7 @@ Use Team Mode for application development: core instructions, agents, skills, pr
 Every project cloned from the starter carries `.github/factory.json`: the contract the separate factory repository reads to install the project's packages in a container and run its checks. When a change fits one file and one test:
 
 1. `python factory.py doctor <project path>` says whether the project can take a task, and what would block one.
-2. `python factory.py task <project path> <name> --file <path>` writes `tasks/<project>-<name>/task.json` and an acceptance test stub that fails until you write the real test.
+2. `python factory.py task <project path> <name> --file <path>` writes `tasks/<project>-<name>/task.json` and an acceptance test stub that fails until you write the real test. The task may change the API: the contract's `generate` command writes `openapi.json` and the front-end types, because the worker cannot run commands itself.
 3. Write the goal and the test, `python factory.py prove tasks/<folder>`, then `python factory.py run tasks/<folder>`.
 
 The factory keeps its own rules, approval step, and limits. [factory-delegation.md](docs/runbooks/factory-delegation.md) covers the contract and each step.
