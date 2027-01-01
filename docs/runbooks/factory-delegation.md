@@ -19,6 +19,8 @@ A project's tasks never repeat these values. A stack that changes the layout cha
 
 `generate` and `generated` go together: leave both out for a project with no generated files. With them in place, a task whose code changes the API can be delegated. The worker cannot run commands, so it cannot write `openapi.json` or the front-end types; the runner runs the generators on the candidate, adds the files they changed to the same commit, and only then runs the acceptance tests and the checks. A generator the worker's code broke blocks the attempt at the checks gate with the generator's own last line, so the repair attempt sees what to fix.
 
+**Name every file the generator rewrites.** The list decides what the runner carries back, and `app/check.py` compares only the same list, so a file missing from it is regenerated on the owner's machine and nowhere else. In this starter the generator writes three: `openapi.json`, `src/lib/api/types.gen.ts`, and `src/lib/api/index.ts`. After changing an API, run `python app/check.py` once on the merged tree and look at `git status`: anything it rewrote was missing from the list.
+
 ## Delegate One Task
 
 From the factory checkout, with Docker Desktop running:

@@ -24,6 +24,17 @@ Use this log for changes to source code, scripts, infrastructure-as-code, build 
 
 ## Entries
 
+### 2027-01-01 - Check the generated barrel file too
+
+- Area: samples, starter governance
+- Change type: fix
+- Summary: the web sample generates three files, but `app/check.py` and `.github/factory.json` named only `openapi.json` and `src/lib/api/types.gen.ts`. `samples/web/app/check.py` and the contract now list `src/lib/api/index.ts` as well. The drift check and the factory's generator step both read that list, so a file missing from it is invisible to both.
+- Reason: the first real delegated API change on `household-manager` shipped with a stale `index.ts` that still lacked the new type name. `python app/check.py` reported no drift because it never compared that file; the owner noticed it only as an uncommitted change after merging
+- Affected files: samples/web/app/check.py, .github/factory.json, docs/runbooks/factory-delegation.md
+- Related docs: DOC-CHANGELOG.md entry "2027-01-01 - Say to name every generated file"
+- Validation: in `D:\dev\household-manager`, the same list (in `47e8a5e`) made `python app/check.py` pass with no drift and left the regenerated `index.ts` in the commit. The starter's own `check-starter-workflow.ps1` and the sample's CI job pass with the new list
+- Discrepancies or follow-up: a project made before this change keeps the two-file list until its `app/check.py` and `.github/factory.json` are updated by hand
+
 ### 2027-01-01 - Add a Rust profile to the installer
 
 - Area: installer, profiles, samples, manifest

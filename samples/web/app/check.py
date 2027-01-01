@@ -14,7 +14,11 @@ from pathlib import Path
 APP = Path(__file__).resolve().parent
 BACKEND = APP / "backend"
 FRONTEND = APP / "frontend"
-GENERATED = [FRONTEND / "openapi.json", FRONTEND / "src/lib/api/types.gen.ts"]
+GENERATED = [
+    FRONTEND / "openapi.json",
+    FRONTEND / "src/lib/api/types.gen.ts",
+    FRONTEND / "src/lib/api/index.ts",
+]
 
 
 def run(folder: Path, *command: str) -> None:

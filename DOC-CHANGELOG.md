@@ -24,6 +24,17 @@ Use this log for changes to documentation assets such as Markdown, text files, A
 
 ## Entries
 
+### 2027-01-01 - Say to name every generated file
+
+- Area: docs/runbooks/factory-delegation.md
+- Change type: docs, runbook
+- Summary: the runbook now names the three files the starter's generator writes, says that the contract's `generated` list also decides what `python app/check.py` compares, and gives the check to run after an API change: run the check on the merged tree and look at `git status`.
+- Reason: the first delegated API change shipped a stale `src/lib/api/index.ts`, because nothing read that file and no document warned that the list drives both the runner and the drift check
+- Affected files: docs/runbooks/factory-delegation.md, CHANGELOG.md, DOC-CHANGELOG.md
+- Related code: CHANGELOG.md entry "2027-01-01 - Check the generated barrel file too"
+- Review status: pending-review
+- Discrepancies or follow-up: none
+
 ### 2027-01-01 - Document the Rust profile and sample
 
 - Area: README.md, QUICKSTART.md
