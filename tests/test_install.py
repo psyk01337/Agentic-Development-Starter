@@ -2,6 +2,7 @@
 
 import contextlib
 import io
+import json
 import sys
 import tempfile
 import unittest
@@ -57,6 +58,15 @@ class NewProjectTest(unittest.TestCase):
                 skills = {path.name for path in (target / ".agents/skills").iterdir()}
                 self.assertIn("web-quality", skills)
                 self.assertFalse(skills & {"game-design", "embedded-bringup", "binary-analysis"})
+
+    def test_project_ships_the_factory_contract(self):
+        code, output = self.new()
+        self.assertEqual(code, 0, output)
+        shipped = self.target / ".github/factory.json"
+        self.assertEqual(shipped.read_bytes(), (Path(install.ROOT) / ".github/factory.json").read_bytes())
+        contract = json.loads(shipped.read_text(encoding="utf-8"))
+        self.assertEqual((contract["environment"], contract["check"]), ("web", "python app/check.py"))
+        self.assertIn("{spec}", contract["acceptance"])
 
     def test_running_twice_changes_nothing(self):
         self.new()

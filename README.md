@@ -212,6 +212,7 @@ AGENTS.md                  cross-agent entry point
   agents/                  specialist definitions
   hooks/                   command guardrails
   scripts/                 validation, in Bash and PowerShell
+  factory.json             what the factory reads to run one task in your project
   starter-modules.json     every asset, by module (41 modules)
 docs/
   adr/                     durable decisions with tradeoffs
@@ -316,6 +317,7 @@ Also include a `## Handoff Memory Contract` section. An agent that skips the all
 | [starter-composition.md](docs/runbooks/starter-composition.md) | What loads when, and what it costs |
 | [adopting-existing-github.md](docs/runbooks/adopting-existing-github.md) | Merging into an existing repo |
 | [app/README.md](app/README.md) | Where your application goes, and how to verify it |
+| [factory-delegation.md](docs/runbooks/factory-delegation.md) | The `.github/factory.json` contract, and how the factory runs one task |
 | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | When a check or a run is unhappy |
 | [repo-analysis.md](docs/repo-analysis.md) | Weaknesses found on 2026-12-30, with evidence, and which are fixed |
 

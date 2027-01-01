@@ -24,6 +24,17 @@ Use this log for changes to source code, scripts, infrastructure-as-code, build 
 
 ## Entries
 
+### 2026-12-31 - Ship the factory contract with every project
+
+- Area: starter governance, manifest
+- Change type: feature, config
+- Summary: adds `.github/factory.json` to the starter and registers it, with its runbook, in `core-governance` in manifest `3.2.0` -> `3.3.0`. The contract names the factory environment that installs a project's packages, the command that proves the project (`python app/check.py`), the command that runs one acceptance test with `{spec}` where the test file goes, and the folder that test belongs in. The factory fills those four values for every task in a project, so a new project takes a delegated task without any hand-written command.
+- Reason: a task for a project had to repeat the same two long shell commands, and a stack without an environment could not run at all. Both were decided per task instead of once per project.
+- Affected files: .github/factory.json, .github/starter-modules.json, docs/runbooks/factory-delegation.md, docs/runbooks/INDEX.md, tests/test_install.py
+- Related docs: DOC-CHANGELOG.md entry "2026-12-31 - Document the factory contract and delegation steps"
+- Validation: `pwsh -NoProfile -File .github/scripts/check-starter-workflow.ps1` passed: the manifest check found the two new files listed, the version recorded, and every README count unchanged; markdown quality and link checks passed on the new runbook. `python -m unittest tests.test_install` passed (17 tests; a new one requires a project made by `install.py new` to carry `.github/factory.json` byte for byte). `python install.py new --profile web` into a temp folder carried the contract, and the factory's `doctor` on that project named what was still missing
+- Discrepancies or follow-up: the contract stops at the four fields a task needs today. Running a project's generators before the checks (for `openapi.json` and the front-end types) and environments for stacks other than `web` are not built yet; projects made before this change copy `.github/factory.json` themselves
+
 ### 2026-12-31 - Close gaps in the command safety rules
 
 - Area: hooks, validators

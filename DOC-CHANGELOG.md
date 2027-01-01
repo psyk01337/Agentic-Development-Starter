@@ -24,6 +24,17 @@ Use this log for changes to documentation assets such as Markdown, text files, A
 
 ## Entries
 
+### 2026-12-31 - Document the factory contract and delegation steps
+
+- Area: docs/runbooks/factory-delegation.md, README.md, QUICKSTART.md, TROUBLESHOOTING.md, docs/runbooks/INDEX.md
+- Change type: docs, runbook
+- Summary: new runbook describes `.github/factory.json`: its four fields, what reads them, how to hand the factory one task (doctor, task, prove, run, approve, merge), what a project must hold, and what the factory cannot do yet. The runbook index, the README folder tree and reading table, QUICKSTART, and TROUBLESHOOTING point to it, and TROUBLESHOOTING explains four factory refusals with their fix.
+- Reason: every project made from the starter now ships a contract the factory reads, and no document said what it is for.
+- Affected files: docs/runbooks/factory-delegation.md, docs/runbooks/INDEX.md, README.md, QUICKSTART.md, TROUBLESHOOTING.md, DOC-CHANGELOG.md
+- Related code: CHANGELOG.md entry "2026-12-31 - Ship the factory contract with every project"
+- Review status: pending-review
+- Discrepancies or follow-up: the factory is a private repository, so the runbook names its commands without linking to it. Environments for stacks other than `web` are not documented because they do not exist yet
+
 ### 2026-12-31 - Bring the guides up to date with the installer, sample app, and hook fixes
 
 - Area: README, quickstart, troubleshooting, repository analysis
