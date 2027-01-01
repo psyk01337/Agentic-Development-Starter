@@ -1,5 +1,5 @@
 {
-  "version": "3.4.0",
+  "version": "3.5.0",
   "maintainerAssetScan": true,
   "description": "Composable module manifest for this agentic development starter.",
   "modules": [
@@ -541,6 +541,15 @@
       "files": [
         ".github/instructions/phaser.instructions.md",
         ".github/instructions/js.phaser4.instructions.md"
+      ]
+    },
+    {
+      "id": "overlay-rust",
+      "kind": "overlay",
+      "defaultEnabled": false,
+      "when": "Repositories using Rust",
+      "files": [
+        ".github/instructions/rust.instructions.md"
       ]
     },
     {

@@ -82,7 +82,7 @@ def load_plan(name: str, database: str | None, sample: bool = False) -> dict:
         "baseModules": base["modules"],
         "stackModules": [module for layer in layers for module in layer.get("modules", [])],
         "extraFiles": base["extraFiles"],
-        "excludeFiles": base["excludeFiles"],
+        "excludeFiles": base["excludeFiles"] + [line for layer in layers for line in layer.get("excludeFiles", [])],
         "gitignore": base["gitignore"] + [line for layer in layers for line in layer.get("gitignore", [])],
         "verificationCommands": base["verificationCommands"] + profile["verificationCommands"],
         "tools": list(tools.values()),

@@ -68,6 +68,22 @@ class NewProjectTest(unittest.TestCase):
         self.assertEqual((contract["environment"], contract["check"]), ("web", "python app/check.py"))
         self.assertIn("{spec}", contract["acceptance"])
 
+    def test_rust_project_takes_only_the_rust_rules_and_no_factory_contract(self):
+        target = self.folder / "rust-app"
+        code, output = run("new", "--profile", "rust", "--into", str(target), "--sample")
+        self.assertEqual(code, 0, output)
+        rules = {path.name.split(".")[0] for path in (target / ".github/instructions").iterdir()}
+        self.assertEqual(rules, ALWAYS | {"rust"})
+        self.assertFalse((target / ".github/factory.json").exists(), "no factory environment exists for rust yet")
+        self.assertIn("target/", (target / ".gitignore").read_text(encoding="utf-8"))
+        self.assertTrue((target / "app/Cargo.toml").is_file())
+        self.assertTrue((target / "app/Cargo.lock").is_file())
+        self.assertTrue((target / "app/check.py").is_file())
+        self.assertIn("cargo", (target / "app/check.py").read_text(encoding="utf-8"))
+        policy = json.loads((target / ".github/roles/orchestration-policy.json").read_text(encoding="utf-8"))
+        self.assertIn("cargo", policy["verificationCommands"])
+        self.assertIn("**Stack:** Rust, Cargo", (target / "README.md").read_text(encoding="utf-8"))
+
     def test_running_twice_changes_nothing(self):
         self.new()
         before = snapshot(self.target)
