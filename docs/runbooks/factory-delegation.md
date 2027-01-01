@@ -50,7 +50,11 @@ The rules of a run, of repairs, and of the limits live in the factory's own READ
 
 ## What It Cannot Do Yet
 
-- Only the `web` environment exists. Another stack needs `environments/<stack>/Dockerfile` and `environment.json` in the factory, plus a contract that names it, before a task can run.
+- Only the `web` environment exists. Another stack needs `environments/<stack>/Dockerfile` and `environment.json` in the factory, plus a contract that names it, before a task can run. What each one would take:
+  - **Rust or another compiled stack:** an image with the toolchain, `python` on the path, and a test runner that writes JUnit — cargo does not, so `cargo nextest` or a reporter does. Deferred until a Rust project needs it.
+  - **A Godot game:** the pinned headless Godot binary in the image and a test framework that writes JUnit (GUT does), with `--headless` and a virtual display for anything that renders.
+  - **Mobile:** JavaScript and Flutter component tests run in an image like `web`; real device or emulator tests need an emulator image (Linux, hardware acceleration) and iOS needs macOS, which a docker-only runner cannot give.
+- The acceptance command has to write JUnit, because that is the only evidence of a test pass the factory reads.
 - The worker cannot run commands. Files that come from the source are written by the runner's `generate` command instead, so the worker cannot fix a generator failure in the generator itself, only in the code it feeds.
 - The worker's code runs beside the acceptance tests, so read the changes before approving.
 
