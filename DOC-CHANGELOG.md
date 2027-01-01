@@ -24,6 +24,17 @@ Use this log for changes to documentation assets such as Markdown, text files, A
 
 ## Entries
 
+### 2027-01-01 - Describe the generator fields in the factory runbook
+
+- Area: docs/runbooks/factory-delegation.md
+- Change type: docs, runbook
+- Summary: the contract table gains `generate` and `generated`, with a paragraph on what the runner does with them: it runs the command on the candidate, adds the files it changed to the same commit, and reports a generator the worker's code broke at the checks gate. The "what it cannot do yet" list drops the API-change limit and keeps the stack limit and the new one: the worker cannot fix a generator, only the code it feeds.
+- Reason: the starter now ships the two fields and the factory acts on them
+- Affected files: docs/runbooks/factory-delegation.md, DOC-CHANGELOG.md
+- Related code: CHANGELOG.md entry "2027-01-01 - Let the factory regenerate a project's generated files"
+- Review status: pending-review
+- Discrepancies or follow-up: environments for stacks other than `web` are still not built
+
 ### 2026-12-31 - Document the factory contract and delegation steps
 
 - Area: docs/runbooks/factory-delegation.md, README.md, QUICKSTART.md, TROUBLESHOOTING.md, docs/runbooks/INDEX.md

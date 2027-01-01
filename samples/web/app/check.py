@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Check the whole app: style, types, tests, and the real thing in a browser.
 
-    python app/check.py
+    python app/check.py             check everything, including the database checks below
+    python app/check.py --generate  only write the files that come from the API, then stop
 """
 
 import os
@@ -31,7 +32,17 @@ def read_generated() -> list:
     return [path.read_bytes().replace(b"\r\n", b"\n") if path.exists() else None for path in GENERATED]
 
 
+def generate() -> None:
+    """Write the files that come from the API. The packages must already be installed."""
+    run(BACKEND, "uv", "run", "python", "-m", "notes_api.export_openapi", str(GENERATED[0]))
+    run(FRONTEND, "pnpm", "api:types")
+
+
 def main() -> None:
+    if "--generate" in sys.argv[1:]:
+        generate()
+        return
+
     run(BACKEND, "uv", "sync", "--locked")
     run(BACKEND, "uv", "run", "ruff", "check", ".")
     run(BACKEND, "uv", "run", "ruff", "format", "--check", ".")
@@ -39,8 +50,7 @@ def main() -> None:
 
     run(FRONTEND, "pnpm", "install", "--frozen-lockfile")
     before = read_generated()
-    run(BACKEND, "uv", "run", "python", "-m", "notes_api.export_openapi", str(GENERATED[0]))
-    run(FRONTEND, "pnpm", "api:types")
+    generate()
     if read_generated() != before:
         sys.exit("FAILED: the API changed, so its front-end types were regenerated. Review them and run this again.")
     run(FRONTEND, "pnpm", "lint")

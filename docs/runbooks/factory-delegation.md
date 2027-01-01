@@ -12,8 +12,12 @@ The factory is a separate, private repository. It gives one bounded task to an A
 | `check` | The command that proves the whole project, run after the acceptance tests pass. It is `python app/check.py`, the same command the rest of the starter tells you to run |
 | `acceptance` | The command that runs one acceptance test file, with `{spec}` where the file name goes. It writes a JUnit result to `/tmp/out/results.xml` |
 | `acceptanceRoot` | The project folder a task's `spec` belongs in, here the browser tests |
+| `generate` | Optional. One command that writes the files which come from the source, here `python app/check.py --generate`. It runs in the container on the worker's code, before the checks |
+| `generated` | Optional. The files `generate` writes. A task may not list them in `allowedFiles`, because the runner writes them instead |
 
 A project's tasks never repeat these values. A stack that changes the layout changes the contract once, in its overlay, and every project of that stack inherits it.
+
+`generate` and `generated` go together: leave both out for a project with no generated files. With them in place, a task whose code changes the API can be delegated. The worker cannot run commands, so it cannot write `openapi.json` or the front-end types; the runner runs the generators on the candidate, adds the files they changed to the same commit, and only then runs the acceptance tests and the checks. A generator the worker's code broke blocks the attempt at the checks gate with the generator's own last line, so the repair attempt sees what to fix.
 
 ## Delegate One Task
 
@@ -45,7 +49,7 @@ The rules of a run, of repairs, and of the limits live in the factory's own READ
 ## What It Cannot Do Yet
 
 - Only the `web` environment exists. Another stack needs `environments/<stack>/Dockerfile` and `environment.json` in the factory, plus a contract that names it, before a task can run.
-- The worker cannot run commands, so it cannot regenerate files. In a project built from this starter that means a task may not change the API contract: `openapi.json` and `src/lib/api/types.gen.ts` come from `app/check.py`, so API-changing slices stay manual until the factory runs those generators itself.
+- The worker cannot run commands. Files that come from the source are written by the runner's `generate` command instead, so the worker cannot fix a generator failure in the generator itself, only in the code it feeds.
 - The worker's code runs beside the acceptance tests, so read the changes before approving.
 
 ## Related
